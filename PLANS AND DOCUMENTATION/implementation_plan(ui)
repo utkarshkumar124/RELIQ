@@ -1,0 +1,49 @@
+# RELIQ Premium UI Redesign
+
+The objective is to refine the RELIQ Demo UI into a cinematic, highly sophisticated AI infrastructure research product, explicitly moving away from "SaaS dashboard" aesthetics into a minimal, technical, dark-first visual language.
+
+## Proposed Changes
+
+### 1. CSS & Theming (`index.css`)
+- **Refactoring**: Strip out excessive inline styles from all components. Define strict layout utility classes, typography scale classes, and structural rules in `index.css`.
+- **Aesthetic**: 
+  - Deep black background (`#000000` to `#050505`).
+  - Strict grids and exceptional spacing.
+  - Borders will be sharp (no excessive rounded corners, e.g., max 2px or 4px radius) and extremely subtle (`rgba(255,255,255,0.05)`).
+  - Removal of generic "glass" panels in favor of structural layout lines and typographic hierarchy.
+
+### 2. Component Refactoring & Architecture
+- **`App.tsx`**: Will hold the main orchestration logic, API call to `/api/v1/evaluations/demo`, and the active mode state (`'idle'`, `'running'`, `'positive'`, `'negative'`).
+- **`Hero.tsx`**: 
+  - Minimalistic introduction: "Reliability evaluation for adaptive AI agents."
+  - System status strip (API ONLINE, RELIQ ENGINE, GEMMA 4 LOCAL, 83/83 TESTS).
+  - Two buttons: `[ Run Positive Control ]` and `[ Run Negative Control ]`.
+- **`PipelineStep.tsx`**: A reusable component for rendering the 6 pipeline stages vertically, connected by a subtle structural line to indicate causality.
+- **`LiveExecutionState.tsx`**: A dynamic "running" indicator that rotates through specific statuses ("Executing agent...", "Collecting evidence...", "Analyzing gap...", etc.) while waiting for the API to resolve.
+
+### 3. Narrative Demo Pipeline (`DemoPipeline.tsx`)
+Instead of dashboard cards, the pipeline will render as a vertical timeline/narrative:
+- **01 Execute**: Minimal trace preview.
+- **02 Evidence**: List of deterministic evidence facts.
+- **03 Gap Analysis**: The detected weakness (only applicable if showing the adaptive flow).
+- **04 Adaptive Mutation**: Scenario changes.
+- **05 Semantic Judge**: Clear "LOCAL MODEL: google/gemma-4-e4b" header, followed by the specific `PASS` or `FAIL` badge and reasoning.
+- **06 Reliability Result**: Visual climax. Strong layout comparing `BASELINE 19.2 -> ADAPTIVE 100.0`, with the `RELIQ DELTA +80.8` rendered as the dominant hero number with a counting animation hook.
+
+### 4. Positive vs Negative Controls
+Since the `run_demo()` API endpoint currently executes *both* the hallucination (baseline) and the mutation (adaptive) in a single run:
+- **Negative Control**: Will trigger the API, but the UI will isolate and visualize the `baseline` path: Agent hallucinates -> Tools fail -> Gemma Judge evaluates `FAIL` -> Delta is 0.
+- **Positive Control**: Will trigger the API and visualize the full adaptive pipeline: Agent correctly uses tool -> Gemma Judge evaluates `PASS` -> Delta is +80.8.
+
+### 5. Scroll Animations
+- Implement an `IntersectionObserver` hook (`useReveal`) to apply staggered opacity and subtle translateY (e.g., `10px`) animations to sections as they enter the viewport.
+- Respect `prefers-reduced-motion` via CSS media queries.
+
+## Verification Plan
+- Build and run the Vite frontend locally (`npm run dev`).
+- Test "Run Positive Control" and verify the layout, animations, and narrative structure.
+- Test "Run Negative Control" and verify it correctly visualizes the failure path.
+- Run the backend `pytest` regression suite to ensure zero backend impact.
+
+## Open Questions
+- To achieve the "scroll behavior", I will assume we want the vertical timeline to be tall enough that the user scrolls through the evaluation steps. Is this correct? (I will implement it with adequate vertical padding to ensure a scrollable, cinematic narrative flow).

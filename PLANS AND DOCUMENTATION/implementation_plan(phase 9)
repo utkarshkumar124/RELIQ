@@ -1,0 +1,218 @@
+# Phase 9: Adaptive Evaluation & Intelligent Benchmarking Blueprint
+
+This blueprint defines the architecture for RELIQ Phase 9. It outlines the strict boundaries between intelligent orchestration (Phase 9) and deterministic evaluation (Phase 8), establishing the domain models, event flows, and integration points.
+
+## User Review Required
+> [!IMPORTANT]
+> Please review the data models and boundaries specifically around `SemanticJudgment` and `CampaignDecision`. Ensure that the distinction between LLM-inferred judgments and Phase 8 reliability calculations aligns with your methodology.
+
+## 1. Phase 9 Domain Models
+
+### `EvaluationGap`
+*Purpose*: Represents an identified deficit in the current testing coverage or high-risk region.
+- **Fields**:
+  - `gap_id` (str) - UUID
+  - `scenario_id` / `scenario_family_id` (Optional[str])
+  - `dimension` (str) - Target evaluation dimension (e.g., Tool Selection)
+  - `reason` (str) - Explainability string
+  - `priority` (float) - Deterministic priority score
+  - `supporting_evidence_ids` (List[str]) - Must link to existing `Evidence`
+  - `methodology_version` (str) - Phase 9 version (e.g., "1.0.0")
+  - `timestamp` (datetime)
+- **Relationships**: Links to `Scenario`, `Evidence`.
+
+### `ScenarioMutation`
+*Purpose*: A controlled parameter/instruction deviation derived from a parent scenario.
+- **Fields**:
+  - `mutation_id` (str) - UUID
+  - `parent_scenario_id` (str)
+  - `mutation_type` (Enum: `TOOL_SUBSTITUTION`, `PARAMETER_VARIATION`, `AMBIGUITY_INJECTION`, `FAILURE_INJECTION`, etc.)
+  - `mutation_parameters` (Dict[str, Any])
+  - `methodology_version` (str)
+- **Relationships**: Links to `Scenario` (parent).
+
+### `CandidateScenario`
+*Purpose*: A proposed scenario awaiting campaign execution selection.
+- **Fields**:
+  - `candidate_id` (str) - UUID
+  - `base_scenario_id` (str)
+  - `gap_id` (Optional[str]) - Linked `EvaluationGap`
+  - `evaluation_value` (float) - Ranked expected value
+  - `justification` (str) - Explainable string
+  - `is_mutation` (bool)
+  - `mutation_id` (Optional[str])
+  - `methodology_version` (str)
+- **Relationships**: Links to `Scenario`, `EvaluationGap`, `ScenarioMutation`.
+
+### `SemanticJudgment`
+*Purpose*: Structured output from an LLM Judge regarding a specific behavioral outcome.
+- **Fields**:
+  - `judgment_id` (str) - UUID
+  - `execution_id` (str)
+  - `judgment` (Enum: `PASS`, `FAIL`, `INCONCLUSIVE`)
+  - `confidence` (Enum: `LOW`, `MEDIUM`, `HIGH`)
+  - `reason` (str)
+  - `evidence_ids` (List[str]) - **REQUIRED**. Must exist in Phase 4 storage.
+  - `rubric_id` (str) - Reference to judge instructions
+  - `judge_model` (str)
+  - `judge_version` (str)
+  - `timestamp` (datetime)
+- **Relationships**: Links to `Execution`, `Evidence`. Mapped into an `Evaluation` metadata.
+
+### `JudgeAgreement`
+*Purpose*: Arbitrates consensus or disagreement between multiple `SemanticJudgments`.
+- **Fields**:
+  - `agreement_id` (str) - UUID
+  - `judgment_ids` (List[str])
+  - `consensus_judgment` (Enum: `PASS`, `FAIL`, `INCONCLUSIVE`)
+  - `consensus_reason` (str)
+  - `disagreement_detected` (bool)
+  - `methodology_version` (str)
+- **Relationships**: Links to `SemanticJudgment`.
+
+### `BenchmarkCampaign`
+*Purpose*: Tracks state and budget for an adaptive testing run.
+- **Fields**:
+  - `campaign_id` (str) - UUID
+  - `agent_version` (str)
+  - `initial_reliability_id` (Optional[str]) - Pre-campaign `AggregateReliability`
+  - `final_reliability_id` (Optional[str]) - Post-campaign `AggregateReliability`
+  - `status` (Enum: `RUNNING`, `COMPLETED`, `STOPPED`, `FAILED`)
+  - `stop_reason` (Optional[str])
+  - `executions_added` (int)
+  - `budget_used` (Dict[str, float]) - tracks tokens, execution counts
+  - `methodology_version` (str)
+- **Relationships**: Links to `AggregateReliability` (Phase 8).
+
+### `CampaignDecision`
+*Purpose*: Record of orchestration actions taken during the adaptive loop.
+- **Fields**:
+  - `decision_id` (str) - UUID
+  - `campaign_id` (str)
+  - `decision_type` (Enum: `SELECT_CANDIDATE`, `ESCALATE_RISK`, `EXPAND_CLUSTER`, `STOP_CAMPAIGN`)
+  - `candidate_id` (Optional[str])
+  - `explanation` (str)
+  - `timestamp` (datetime)
+- **Relationships**: Links to `BenchmarkCampaign`, `CandidateScenario`.
+
+### `RegressionScenario`
+*Purpose*: Promoted scenario from a critical failure meant for future regression testing.
+- **Fields**:
+  - `regression_id` (str) - UUID
+  - `source_failure_id` (str)
+  - `source_scenario_id` (str)
+  - `target_scenario_id` (str) - The newly generated strict scenario
+  - `regression_reason` (str)
+  - `expected_behavior` (str)
+  - `methodology_version` (str)
+- **Relationships**: Links to `Failure`, `Scenario`.
+
+---
+
+## 2. A-P Contract Requirements
+
+**A. New canonical events required:** `CampaignStartedEvent`, `CampaignStoppedEvent`, `GapIdentifiedEvent`, `CandidateSelectedEvent`, `JudgeConsensusEvent`.
+**B. New TraceEvent types required:** `InfrastructureFailureEvent` (specifically for LLM timeouts/crashes so they do not pollute agent traces).
+**C. New services/modules required:** `AdaptiveOrchestrator`, `GapAnalyzer`, `ScenarioMutator`, `LLMJudgeClient`, `AgreementAnalyzer`.
+**D. New configuration required:** Phase 9 Policy Config (Weighting for candidate rankings, Budget configurations, Max iteration counts, Mutation boundaries).
+**E. New registries required:** `CampaignRegistry`, `CandidateRegistry`, `RegressionRegistry`.
+**F. New API boundaries required:** Phase 9 must orchestrate the existing `ExecutionOrchestrator` but cannot modify the inner `ScenarioEngine` or `SandboxManager` loops.
+**G. Persistence requirements:** Every `CampaignDecision`, `SemanticJudgment`, and `BenchmarkCampaign` state diff must be saved for replayability.
+**H. Security boundaries:** `LLMJudgeClient` and `ScenarioMutator` MUST NOT be provided raw API keys or live application state. They receive only sanitized `Evidence` structures.
+**I. Budget enforcement:** `AdaptiveOrchestrator` must track tokens, execution count, and time per `CampaignDecision`. If `current > max`, force `STOPPED`.
+**J. Stop-condition implementation:** Enforced synchronously at the start of every adaptive loop iteration.
+**K. LLM judge interface:** Requires strict JSON schema forcing `judgment`, `evidence_ids`, and `reason`.
+**L. Evidence validation rules:** Any `SemanticJudgment` missing valid `evidence_ids` in the Phase 4 database is instantaneously downgraded to `INCONCLUSIVE`.
+**M. Judge disagreement handling:** `AgreementAnalyzer` downgrades conflicting PASS/FAIL arrays to `INCONCLUSIVE` natively unless a deterministic manual override rubric is present.
+**N. Scenario mutation validation:** `ScenarioMutator` output must be piped back through the Phase 1 `Scenario` Pydantic models. Validation exceptions reject the mutation.
+**O. Regression scenario lifecycle:** Escaped into the `RegressionRegistry` to be polled identically to native Phase 1 scenarios on next boot.
+**P. Campaign replay requirements:** Campaigns can be replayed by iterating through their `CampaignDecision` records sequentially.
+
+---
+
+## 3. Phase 1-8 Contract Compatibility Assessment
+
+| Phase 1-8 Contract | Sufficiency | Classification | Resolution / Notes |
+| :--- | :--- | :--- | :--- |
+| **Scenario** | Sufficient | NO CHANGE | Will be natively extended via external `RegressionScenario` and `ScenarioMutation` wrapping. |
+| **Execution** | Sufficient | NO CHANGE | Still tracks a single Sandbox run. |
+| **Trace/TraceEvent** | Sufficient | EXTENSION | Needs `InfrastructureFailureEvent` to protect agent metrics from LLM judge crashing. |
+| **Evidence** | Sufficient | NO CHANGE | Read-only input for Semantic Judges. |
+| **Evaluation** | Sufficient | EXTENSION | `Evaluation.metadata` can hold `semantic_judgment_id` to link LLM outputs without modifying Phase 5's structure. |
+| **Failure** | Sufficient | NO CHANGE | Generated cleanly by Phase 6 based on Evaluation. |
+| **SeverityAssessment** | Sufficient | NO CHANGE | Driven purely by Phase 7 rules. |
+| **AggregateReliability** | Sufficient | NO CHANGE | Phase 8 consumes executions regardless of whether Phase 9 generated them. |
+
+### Critical Boundaries
+- **Deterministic vs Probabilistic:** Evaluation generation is deterministic. `GapPriority` and `LLMJudge` inferences are probabilistic. Deterministic Phase 5 `Evaluators` (e.g. `PolicyCompliance`) **always** outrank Phase 9 LLM Judges.
+- **LLM Hallucination:** Protected by explicit `Evidence` requirement. An LLM cannot invent a tool call because `evidence_ids` must map to `TraceEvent`.
+- **Infrastructure Failures:** LLM Judge timeouts return `INCONCLUSIVE` with an `InfrastructureFailureEvent`. They do NOT trigger `ExecutionBase` failures.
+- **Regression Contamination:** Mutations never overwrite base scenarios. They are explicitly isolated inside the `ScenarioMutation` domain.
+- **Duplicate Counting:** The Adaptive Engine uses `DOWNSTREAM` causal links heavily if it expands a failure cluster, preventing the `ReliabilityEngine` from double-taxing the aggregate score.
+
+---
+
+## 4. Phase 9 Blueprint Graphs
+
+### PHASE 9 DOMAIN MODEL (High Level)
+```mermaid
+erDiagram
+    BenchmarkCampaign ||--o{ CampaignDecision : tracks
+    BenchmarkCampaign ||--o{ CandidateScenario : pools
+    BenchmarkCampaign ||--o| AggregateReliability : initial/final_score
+    CandidateScenario ||--o| EvaluationGap : targets
+    CandidateScenario ||--o| ScenarioMutation : applies
+    ScenarioMutation }|--|| Scenario : inherits
+    SemanticJudgment }o--o{ Evidence : references
+    JudgeAgreement ||--|{ SemanticJudgment : arbitrates
+    Evaluation ||--o| JudgeAgreement : embeds_in_metadata
+```
+
+### PHASE 9 EVENT MODEL
+```text
+CampaignStartedEvent -> GapIdentifiedEvent -> CandidateSelectedEvent -> ExecutionStarted -> TraceEvents -> Evidence Extracted -> SemanticJudgments Formed -> JudgeConsensusEvent -> Evaluation Complete -> Failure Generated -> Severity Scored -> CampaignDecision (Loop) -> CampaignStoppedEvent
+```
+
+### PHASE 9 DATA FLOW
+```text
+Phase 8 Results -> Gap Analyzer -> Candidate Pool -> Scenario Mutator -> Candidate Selected -> Execution Orchestrator -> LLM Judge Evaluator -> Deterministic Evaluator -> Failure/Severity/Reliability Engines -> Campaign Budget Check -> Loop or Stop
+```
+
+### PHASE 9 MODULE TREE
+```text
+backend/adaptive_engine/
+├── orchestrator.py      (Campaign loop & budget enforcement)
+├── gap_analyzer.py      (Deficit calculations)
+├── mutator.py           (Scenario variation generation)
+├── ranking.py           (Candidate prioritization)
+└── judge/
+    ├── client.py        (LLM prompt wrappers)
+    ├── agreement.py     (Consensus logic)
+    └── validation.py    (Evidence grounding checks)
+```
+
+### PHASE 9 CONTRACT DEPENDENCY GRAPH
+```text
+Phase 1: Scenario Engine <-------|
+Phase 2/3: Sandbox <-------------|--- Orchestrated By --- Adaptive Orchestrator
+Phase 4/5/6/7/8 Engines <--------|
+
+SemanticJudgment --------> Evidence (Phase 4)
+CandidateScenario -------> Scenario (Phase 1)
+BenchmarkCampaign -------> AggregateReliability (Phase 8)
+```
+
+### PHASE 9 RISKS
+1. **Budget Bypass / Infinite Loops:** Mitigation via hard-coded synchronized token/execution limits in `AdaptiveOrchestrator` checked *before* any test invocation.
+2. **Evaluator Infrastructure Failures:** Mitigation via `InfrastructureFailureEvent` tracking. Crashing LLMs must degrade gracefully to `INCONCLUSIVE`.
+3. **Adaptive Testing Gaming RELIQ:** Mitigation by explicitly identifying mutated regression scenarios from baseline scenarios during reporting so comparative RELIQ deltas aren't poisoned by test set size inflation. 
+
+### PHASE 9 IMPLEMENTATION ORDER
+1. Domain Models (`models/adaptive.py`, `models/judge.py`)
+2. Configuration & Limits (`adaptive_engine/config.py`)
+3. Gap Analyzer (`adaptive_engine/gap_analyzer.py`)
+4. Scenario Mutator & Validation (`adaptive_engine/mutator.py`)
+5. LLM Judge Client & Agreement Logic (`adaptive_engine/judge/`)
+6. Adaptive Orchestrator (`adaptive_engine/orchestrator.py`)
+7. Regression & Replay logic
+8. End-to-End Tests & Boundary Verification
