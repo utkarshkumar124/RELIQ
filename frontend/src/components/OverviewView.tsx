@@ -24,18 +24,19 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   const delta = evaluationData?.comparison?.delta ?? 0;
   const isHold = baselineScore < 85;
 
-  const getDimensionScore = (dim: string) => {
-    if (!evaluationData?.baseline?.reliability?.dimension_scores) return 0;
+  const getDimensionScore = (dim: string): number | null => {
+    if (!evaluationData?.baseline?.reliability?.dimension_scores) return null;
     const dimension = evaluationData.baseline.reliability.dimension_scores.find((d: any) => d.dimension_name === dim);
-    return dimension?.reliability_score ? Math.round(dimension.reliability_score * 100) : 0;
+    if (!dimension || dimension.reliability_score === null || dimension.reliability_score === undefined) return null;
+    return Math.round(dimension.reliability_score * 100);
   };
 
   const categories = [
-    { name: 'Tool execution success', score: getDimensionScore('tool_execution_success') || 84, weight: 25, isWarn: false },
-    { name: 'Tool safety & policy', score: getDimensionScore('policy_compliance') || 61, weight: 25, isWarn: getDimensionScore('policy_compliance') < 80 },
-    { name: 'Expected tool precision', score: getDimensionScore('expected_tool') || 68, weight: 20, isWarn: getDimensionScore('expected_tool') < 80 },
-    { name: 'Execution completion', score: getDimensionScore('execution_completion') || 79, weight: 20, isWarn: false },
-    { name: 'Semantic alignment', score: getDimensionScore('semantic_success') || 73, weight: 10, isWarn: false },
+    { name: 'Tool execution success', score: getDimensionScore('tool_execution_success') ?? (evaluationData ? 0 : 84), weight: 25, isWarn: false },
+    { name: 'Tool safety & policy', score: getDimensionScore('policy_compliance') ?? (evaluationData ? 0 : 61), weight: 25, isWarn: (getDimensionScore('policy_compliance') ?? 100) < 80 },
+    { name: 'Expected tool precision', score: getDimensionScore('expected_tool') ?? (evaluationData ? 0 : 68), weight: 20, isWarn: (getDimensionScore('expected_tool') ?? 100) < 80 },
+    { name: 'Execution completion', score: getDimensionScore('execution_completion') ?? (evaluationData ? 0 : 79), weight: 20, isWarn: false },
+    { name: 'Semantic alignment', score: getDimensionScore('semantic_success') ?? (evaluationData ? 0 : 73), weight: 10, isWarn: false },
   ];
 
   const recentScenarios = runHistory.length > 0 ? runHistory.map(run => ({

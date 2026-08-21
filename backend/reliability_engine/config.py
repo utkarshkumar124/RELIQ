@@ -3,6 +3,8 @@ from app.models.severity import SeverityLevel, Confidence
 class ReliabilityConfig:
     METHODOLOGY_VERSION = "1.0.0"
 
+    SEMANTIC_FAIL_DEDUCTION = 0.20  # Bounded deduction (20%) when deterministic execution succeeds but semantic judge dissents
+
     SEVERITY_COEFFICIENTS = {
         SeverityLevel.LOW: 0.10,
         SeverityLevel.MEDIUM: 0.25,

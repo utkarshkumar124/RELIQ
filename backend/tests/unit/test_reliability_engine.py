@@ -88,7 +88,7 @@ def test_monotonicity_replace_pass_with_fail():
 
 def test_monotonicity_increase_severity():
     engine = ReliabilityEngine()
-    evs = [create_mock_evaluation(EvaluationOutcome.PASS), create_mock_evaluation(EvaluationOutcome.FAIL)]
+    evs = [create_mock_evaluation(EvaluationOutcome.PASS)]
     
     ass_low = [create_mock_assessment(SeverityLevel.LOW)]
     ex_rel_low = engine.calculate_execution("ex-1", "sc-1", evs, [], ass_low)
@@ -112,7 +112,7 @@ def test_monotonicity_add_inconclusive():
 
 def test_causal_weighting():
     engine = ReliabilityEngine()
-    evs = [create_mock_evaluation(EvaluationOutcome.PASS), create_mock_evaluation(EvaluationOutcome.FAIL)]
+    evs = [create_mock_evaluation(EvaluationOutcome.PASS)]
     
     ass_prim = [create_mock_assessment(SeverityLevel.HIGH, causal="PRIMARY")]
     ex_rel_prim = engine.calculate_execution("ex-1", "sc-1", evs, [], ass_prim)

@@ -21,6 +21,9 @@ class ExecutionReliability(BaseModel):
     metrics: ReliabilityMetrics
     
     execution_base: Optional[float] = None  # None indicates INCONCLUSIVE
+    deterministic_score: Optional[float] = None
+    semantic_verdict: Optional[str] = None
+    semantic_verified: bool = False
     penalty_bounded: float = 0.0
     reliability_score: Optional[float] = None  # 0 to 1
     
@@ -47,6 +50,10 @@ class AggregateReliability(BaseModel):
     failure_distribution: Dict[str, int] = Field(default_factory=dict)
     severity_distribution: Dict[str, int] = Field(default_factory=dict)
     causal_distribution: Dict[str, int] = Field(default_factory=dict)
+    
+    deterministic_score: Optional[float] = None
+    semantic_verdict: Optional[str] = None
+    semantic_verified: bool = False
     
     reliability_score: Optional[float] = None  # 0 to 100
     reliq_score: Optional[float] = None        # Same as reliability_score but exactly named for clarity

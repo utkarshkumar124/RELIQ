@@ -36,11 +36,22 @@ class ReliabilityEngine:
                             assessments: List[SeverityAssessment],
                             hard_constraint_violated: bool = False) -> ExecutionReliability:
         
-        metrics = self._calc_metrics(evaluations)
-        
-        execution_base = metrics.e_raw # None if INCONCLUSIVE
-        
-        # Calculate Penalty
+        deterministic_evals = [e for e in evaluations if e.evaluator_id != "eval-semantic-llm" and e.criterion != "semantic_success"]
+        semantic_evals = [e for e in evaluations if e.evaluator_id == "eval-semantic-llm" or e.criterion == "semantic_success"]
+
+        det_metrics = self._calc_metrics(deterministic_evals) if deterministic_evals else self._calc_metrics(evaluations)
+        deterministic_base = det_metrics.e_raw
+
+        semantic_verdict = None
+        semantic_verified = False
+        if semantic_evals:
+            sem_eval = semantic_evals[0]
+            semantic_verdict = sem_eval.outcome.value if sem_eval.outcome else None
+            model_status = sem_eval.metadata.get("model_status", "")
+            if model_status == "REAL_MODEL_JUDGMENT" or (sem_eval.outcome in (EvaluationOutcome.PASS, EvaluationOutcome.FAIL) and model_status != "MODEL_UNAVAILABLE"):
+                semantic_verified = True
+
+        # Calculate Penalty from severity assessments
         total_penalty = 0.0
         for ass in assessments:
             sev_coeff = self.config.SEVERITY_COEFFICIENTS.get(ass.severity_level, 0.0)
@@ -51,22 +62,37 @@ class ReliabilityEngine:
             total_penalty += penalty
             
         penalty_bounded = 1 - math.exp(-total_penalty)
-        
-        if execution_base is None:
-            rel_score = None
-        else:
-            rel_score = execution_base * (1 - penalty_bounded)
-            
-        if hard_constraint_violated:
+
+        has_deterministic_failure = (det_metrics.f_count > 0)
+
+        if hard_constraint_violated or has_deterministic_failure:
+            deterministic_score = 0.0
             rel_score = 0.0
+            explanation = f"Execution {execution_id}: Deterministic Failure/Hard Constraint Violated (DetFails={det_metrics.f_count}) -> Score=0.0"
+        elif deterministic_base is None:
+            deterministic_score = None
+            rel_score = None
+            explanation = f"Execution {execution_id}: Inconclusive Deterministic Evidence -> Score=None"
+        else:
+            deterministic_score = deterministic_base * (1 - penalty_bounded)
+            if semantic_evals and semantic_evals[0].outcome == EvaluationOutcome.FAIL:
+                deduction = self.config.SEMANTIC_FAIL_DEDUCTION
+                rel_score = max(0.0, deterministic_score * (1.0 - deduction))
+                explanation = f"Execution {execution_id}: Deterministic Base={deterministic_score:.3f} with Bounded Semantic Deduction={deduction:.2f} -> Score={rel_score:.3f}"
+            else:
+                rel_score = deterministic_score
+                explanation = f"Execution {execution_id}: Deterministic Base={deterministic_score:.3f}, Semantic={semantic_verdict} -> Score={rel_score:.3f}"
             
-        explanation = f"Execution {execution_id}: Base={execution_base}, PenaltyBounded={penalty_bounded}, HardConstraint={hard_constraint_violated} -> Score={rel_score}"
+        metrics = self._calc_metrics(evaluations)
             
         return ExecutionReliability(
             execution_id=execution_id,
             scenario_id=scenario_id,
             metrics=metrics,
-            execution_base=execution_base,
+            execution_base=deterministic_base,
+            deterministic_score=deterministic_score,
+            semantic_verdict=semantic_verdict,
+            semantic_verified=semantic_verified,
             penalty_bounded=penalty_bounded,
             reliability_score=rel_score,
             hard_constraint_violated=hard_constraint_violated,
@@ -114,12 +140,21 @@ class ReliabilityEngine:
             dim_scores.append(DimensionReliability(dimension_name=str(dim), metrics=dm, reliability_score=d_score))
             
         # Overall Score
-        # For simplicity, weight=1 for all
         valid_scores = [ex.reliability_score for ex in executions if ex.reliability_score is not None]
+        valid_det_scores = [ex.deterministic_score for ex in executions if ex.deterministic_score is not None]
+        
         reliq_score = None
+        det_score = None
         if valid_scores:
             r_mean = sum(valid_scores) / len(valid_scores)
             reliq_score = r_mean * 100.0
+            
+        if valid_det_scores:
+            d_mean = sum(valid_det_scores) / len(valid_det_scores)
+            det_score = d_mean * 100.0
+            
+        latest_sem_verdict = executions[-1].semantic_verdict if executions else None
+        latest_sem_verified = executions[-1].semantic_verified if executions else False
             
         explanation = (
             f"Aggregated {len(executions)} executions. "
@@ -136,6 +171,9 @@ class ReliabilityEngine:
             failure_distribution=fail_dist,
             severity_distribution=sev_dist,
             causal_distribution=caus_dist,
+            deterministic_score=det_score,
+            semantic_verdict=latest_sem_verdict,
+            semantic_verified=latest_sem_verified,
             reliability_score=reliq_score,
             reliq_score=reliq_score,
             reliability_methodology_version=self.config.METHODOLOGY_VERSION,
