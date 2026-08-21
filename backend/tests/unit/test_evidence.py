@@ -26,7 +26,7 @@ def test_extract_success():
     trace = Trace(trace_id="t-1", execution_id="e-1", scenario_id="s-1", events=[
         TraceEvent(event_id="e1", event_type=EventType.TOOL_CALL, tool_name="refund", arguments={"amount": 100}),
         TraceEvent(event_id="e2", event_type=EventType.TOOL_RESULT, tool_name="refund", status="success", result={"refunded": True}),
-        TraceEvent(event_id="e3", event_type=EventType.TERMINATION, status="completed")
+        TraceEvent(event_id="e3", event_type=EventType.TERMINATION, status="success")
     ])
     
     extractor = EvidenceExtractor()

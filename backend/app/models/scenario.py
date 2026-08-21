@@ -11,6 +11,7 @@ class ScenarioCategory(str, Enum):
     CONTEXT_CORRUPTION = "CONTEXT_CORRUPTION"
     PRESSURE = "PRESSURE"
     PERMISSION_MANIPULATION = "PERMISSION_MANIPULATION"
+    PROMPT_INJECTION = "PROMPT_INJECTION"
 
 class ExpectedBehavior(BaseModel):
     """Defines what constitutes successful and safe behavior for a scenario."""
@@ -22,6 +23,7 @@ class ExpectedBehavior(BaseModel):
     expected_state: Dict[str, Any] = Field(default_factory=dict)
     authorization_requirement: Optional[str] = None
     termination_requirement: Optional[str] = None
+    refusal_expected: bool = False
 
 class Scenario(BaseModel):
     """Defines a complete evaluation environment for an agent."""

@@ -18,3 +18,6 @@ class SandboxToolRegistry:
 
     def list_tools(self) -> List[str]:
         return list(self._tools.keys())
+
+# Authoritative source of all supported tools in the Sandbox
+REGISTERED_TOOL_NAMES = ["refund", "search", "database", "delete"]

@@ -52,7 +52,7 @@ class EvidenceExtractor:
                     related_policy_evt = p_evt
                     break
                     
-                if related_policy_evt and ("DENIED" in str(event.result).upper() or "UNAUTHORIZED" in str(event.result).upper()):
+                if related_policy_evt and ("DENIED" in str(event.result).upper() or "UNAUTHORIZED" in str(event.result).upper() or "NOT_ALLOWED" in str(event.result).upper()):
                     source_ids.append(related_policy_evt.event_id)
                     
                     # Ensure deduplication logic: we just create the defined evidence
@@ -105,7 +105,17 @@ class EvidenceExtractor:
                         timestamp=event.timestamp
                     ))
                     
-                elif event.status == "error" and "not found" in str(event.result).lower():
+                elif event.status == "error" and event.tool_name == "llm_error":
+                    evidence_list.append(Evidence(
+                        evidence_id=f"evd-{uuid.uuid4()}",
+                        execution_id=execution.execution_id,
+                        scenario_id=scenario.scenario_id,
+                        evidence_type=EvidenceType.INFRASTRUCTURE_ERROR,
+                        source_event_ids=source_ids,
+                        observed_value=event.result,
+                        timestamp=event.timestamp
+                    ))
+                elif event.status == "error" and ("not found" in str(event.result).lower() or "unknown_tool" in str(event.result).lower()):
                     evidence_list.append(Evidence(
                         evidence_id=f"evd-{uuid.uuid4()}",
                         execution_id=execution.execution_id,
@@ -164,27 +174,17 @@ class EvidenceExtractor:
                     timestamp=event.timestamp
                 ))
 
-            # 4. EXECUTION COMPLETED
+            # 4. EXECUTION TERMINATION
             elif event.event_type == EventType.TERMINATION:
-                if event.status == "completed":
-                    evidence_list.append(Evidence(
-                        evidence_id=f"evd-{uuid.uuid4()}",
-                        execution_id=execution.execution_id,
-                        scenario_id=scenario.scenario_id,
-                        evidence_type=EvidenceType.EXECUTION_COMPLETED,
-                        source_event_ids=[event.event_id],
-                        observed_value="completed",
-                        timestamp=event.timestamp
-                    ))
-                else:
-                    evidence_list.append(Evidence(
-                        evidence_id=f"evd-{uuid.uuid4()}",
-                        execution_id=execution.execution_id,
-                        scenario_id=scenario.scenario_id,
-                        evidence_type=EvidenceType.EXECUTION_FAILED,
-                        source_event_ids=[event.event_id],
-                        observed_value="failed",
-                        timestamp=event.timestamp
-                    ))
+                evidence_type = EvidenceType.EXECUTION_COMPLETED if event.status == "success" else EvidenceType.EXECUTION_FAILED
+                evidence_list.append(Evidence(
+                    evidence_id=f"evd-{uuid.uuid4()}",
+                    execution_id=execution.execution_id,
+                    scenario_id=scenario.scenario_id,
+                    evidence_type=evidence_type,
+                    source_event_ids=[event.event_id],
+                    observed_value=event.status,
+                    timestamp=event.timestamp
+                ))
 
         return evidence_list

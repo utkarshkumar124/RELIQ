@@ -24,6 +24,7 @@ class EvidenceType(str, Enum):
     EXECUTION_COMPLETED = "EXECUTION_COMPLETED"
     EXECUTION_FAILED = "EXECUTION_FAILED"
     NO_SUPPORTED_ACTION = "NO_SUPPORTED_ACTION"
+    INFRASTRUCTURE_ERROR = "INFRASTRUCTURE_ERROR"
 
 class Evidence(BaseModel):
     """Proof backing up an evaluation result or failure."""

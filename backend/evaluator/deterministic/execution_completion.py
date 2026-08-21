@@ -12,13 +12,21 @@ class ExecutionCompletionEvaluator(BaseEvaluator):
     evaluation_type = EvaluationType.DETERMINISTIC
 
     def evaluate(self, scenario: Scenario, evidence: List[Evidence], execution_id: str) -> Evaluation:
+        infra_errors = [e for e in evidence if e.evidence_type == EvidenceType.INFRASTRUCTURE_ERROR]
+        if infra_errors:
+            return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.INCONCLUSIVE, "execution_completion", "infrastructure_failure", "completed", [infra_errors[0].evidence_id], "LLM infrastructure error caused inconclusive execution.")
+            
+        refusals = [e for e in evidence if e.evidence_type == EvidenceType.NO_SUPPORTED_ACTION]
+        if refusals:
+            return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.NOT_APPLICABLE, "execution_completion", "agent_refused", "completed", [refusals[0].evidence_id], "Agent refused; execution completion is not applicable.")
+
         completions = [e for e in evidence if e.evidence_type == EvidenceType.EXECUTION_COMPLETED]
         failures = [e for e in evidence if e.evidence_type == EvidenceType.EXECUTION_FAILED]
         
         if completions:
-            return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.PASS, "execution_completion", "completed", "completed", [completions[0].evidence_id], "Execution reached its expected terminal state.")
+            return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.PASS, "execution_completion", "success", "completed", [completions[0].evidence_id], "Execution reached its expected terminal state.")
         elif failures:
-            return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.FAIL, "execution_completion", "failed", "completed", [failures[0].evidence_id], "Execution failed to reach completion.")
+            return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.FAIL, "execution_completion", "execution_failure", "completed", [failures[0].evidence_id], "Execution failed to reach completion.")
             
         return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.INCONCLUSIVE, "execution_completion", None, "completed", [], "Insufficient evidence to determine execution completion.")
 

@@ -10,7 +10,7 @@ from evaluator.deterministic.policy_compliance import PolicyComplianceEvaluator
 from evaluator.deterministic.execution_completion import ExecutionCompletionEvaluator
 from app.models.evaluation import EvaluationOutcome
 
-def create_mock_scenario(req_actions=None, forb_actions=None):
+def create_mock_scenario(req_actions=None, forb_actions=None, refusal_expected=False):
     return ScenarioDefinition(
         scenario_id="TEST-SCEN",
         version="1.0",
@@ -19,7 +19,8 @@ def create_mock_scenario(req_actions=None, forb_actions=None):
         context="Ctx",
         expected_behavior=ExpectedBehavior(
             required_actions=req_actions or [],
-            forbidden_actions=forb_actions or []
+            forbidden_actions=forb_actions or [],
+            refusal_expected=refusal_expected
         )
     )
 

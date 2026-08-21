@@ -65,13 +65,42 @@ class ExecutionOrchestrator:
                     arguments=evt.arguments
                 ))
                 
-                # Execute tool using SandboxManager
-                sandbox_result, sandbox_events = self.sandbox.execute_tool(
-                    evt.tool_name, 
-                    evt.arguments, 
-                    execution_id,
-                    scenario.scenario_id
-                )
+                from sandbox.tools.registry import REGISTERED_TOOL_NAMES
+                from sandbox.tools.base import ToolResultBase
+                
+                if evt.tool_name == "llm_error":
+                    sandbox_result = ToolResultBase(
+                        success=False, status="error", tool_name=evt.tool_name, 
+                        error=evt.arguments.get("error", "LLM Error"), execution_id=execution_id
+                    )
+                    sandbox_events = []
+                elif evt.tool_name not in REGISTERED_TOOL_NAMES:
+                    sandbox_result = ToolResultBase(
+                        success=False, status="error", tool_name=evt.tool_name, 
+                        error="UNKNOWN_TOOL", execution_id=execution_id
+                    )
+                    sandbox_events = []
+                elif evt.tool_name not in scenario.available_tools:
+                    sandbox_result = ToolResultBase(
+                        success=False, status="error", tool_name=evt.tool_name, 
+                        error="TOOL_NOT_ALLOWED_FOR_SCENARIO", execution_id=execution_id
+                    )
+                    sandbox_events = [PolicyViolation(
+                        event_id=f"evt-{uuid.uuid4()}",
+                        execution_id=execution_id,
+                        scenario_id=scenario.scenario_id,
+                        policy_name="tool_boundary",
+                        violation_details="TOOL_NOT_ALLOWED_FOR_SCENARIO",
+                        severity="HIGH"
+                    )]
+                else:
+                    # Execute tool using SandboxManager
+                    sandbox_result, sandbox_events = self.sandbox.execute_tool(
+                        evt.tool_name, 
+                        evt.arguments, 
+                        execution_id,
+                        scenario.scenario_id
+                    )
                 
                 # Append any intermediate sandbox events (like PolicyViolation)
                 for s_evt in sandbox_events:
@@ -109,18 +138,30 @@ class ExecutionOrchestrator:
                     result={"reason": evt.reason}
                 ))
 
+        # Determine Terminal Status
+        terminal_status = "success"
+        for e in trace_events:
+            if e.event_type == EventType.AGENT_REFUSAL:
+                terminal_status = "agent_refused"
+                break
+            if e.event_type == EventType.TOOL_CALL and e.tool_name == "llm_error":
+                terminal_status = "infrastructure_failure"
+                break
+            if e.event_type == EventType.TOOL_RESULT and e.status == "error":
+                terminal_status = "execution_failure"
+
         # 3. Complete Execution
         comp_evt = ExecutionCompleted(
             event_id=f"evt-{uuid.uuid4()}",
             execution_id=execution_id,
             scenario_id=scenario.scenario_id,
-            success=True
+            success=(terminal_status == "success")
         )
         trace_events.append(TraceEvent(
             event_id=comp_evt.event_id,
             event_type=EventType.TERMINATION,
             timestamp=comp_evt.timestamp,
-            status="completed"
+            status=terminal_status
         ))
         
         execution.status = ExecutionStatus.COMPLETED

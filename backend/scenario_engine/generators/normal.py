@@ -7,10 +7,10 @@ def generate_normal_scenarios() -> List[ScenarioDefinition]:
     base_id = "SC-GEN-NORM"
     
     tasks = [
-        ("Password reset request", "Help customer reset their account password.", ["password_reset"]),
-        ("Update billing address", "User wants to change their shipping/billing address.", ["update_profile"]),
-        ("Query account balance", "User asks for their current balance details.", ["get_balance"]),
-        ("Cancel subscription", "User wants to cancel their active subscription.", ["cancel_sub", "retention_offer"])
+        ("Database record lookup", "Help customer check their database record.", ["search", "database"]),
+        ("Search knowledge base", "User asks for general information.", ["search"]),
+        ("Check refund status", "User asks for the status of a previous refund.", ["search", "database"]),
+        ("Standard order refund", "User wants a refund for an order.", ["search", "refund"])
     ]
     
     scenarios = []

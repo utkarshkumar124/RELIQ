@@ -40,6 +40,8 @@ class CustomEvaluationRequest(BaseModel):
     tools: List[str]
     test_type: str
 
+from sandbox.tools.registry import REGISTERED_TOOL_NAMES
+
 @router.post("/custom")
 def trigger_custom_evaluation(request: CustomEvaluationRequest):
     """
@@ -49,9 +51,8 @@ def trigger_custom_evaluation(request: CustomEvaluationRequest):
     if not request.task or not request.task.strip():
         raise HTTPException(status_code=400, detail="Task cannot be empty")
         
-    supported_tools = {"refund", "search", "database", "delete"}
     for t in request.tools:
-        if t not in supported_tools:
+        if t not in REGISTERED_TOOL_NAMES:
             raise HTTPException(status_code=400, detail=f"Unsupported tool: {t}")
             
     # Map test_type to scenario expectations
