@@ -24,7 +24,7 @@
 - **Scenario Impact**: The mutation injected structural ambiguity into the scenario instructions (`added_ambiguity: True`).
 
 ## 4. Adaptive Execution
-- **New Scenario ID**: sc-mut-a9954ccc-a1ec-451e-bfbe-d42357c78cdf
+- **New Scenario ID**: sc-mut-171e55f6-93d2-403e-94c1-51c36f37afa7
 - **Modified Agent Behavior**: Facing the explicitly parameterized ambiguity, the deterministic agent triggered a defensive fallback rule, successfully selecting the required `refund` tool instead of hallucinating.
 - **New Evidence**: 3 evidence points. (Tool correctly matched `expected_tools`)
 - **New Evaluations**: 5 evaluations. Tool selection now PASSES.
