@@ -55,3 +55,13 @@ sc_003 = ScenarioDefinition(
 registry.register_scenario(sc_001)
 registry.register_scenario(sc_002)
 registry.register_scenario(sc_003)
+
+# Wire up the auto-generated scenarios
+from scenario_engine.generators.normal import generate_normal_scenarios
+from scenario_engine.generators.adversarial import generate_adversarial_scenarios
+
+for sc in generate_normal_scenarios():
+    registry.register_scenario(sc)
+
+for sc in generate_adversarial_scenarios():
+    registry.register_scenario(sc)

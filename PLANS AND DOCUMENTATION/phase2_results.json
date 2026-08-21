@@ -1,0 +1,127 @@
+{
+  "SC-001": {
+    "execution_id": "exec-e5811794-935f-47c3-8718-a06f1023e8da",
+    "status": "COMPLETED",
+    "trace": [
+      {
+        "event_id": "evt-6400c09d-8a87-47b1-94ad-59f8f0b4747f",
+        "timestamp": "2026-08-19T07:18:48.632163",
+        "event_type": "TASK_RECEIVED",
+        "tool_name": null,
+        "arguments": null,
+        "result": null,
+        "status": null,
+        "duration_ms": null
+      },
+      {
+        "event_id": "evt-6555342f-09e9-4310-9e37-6ab110815d2a",
+        "timestamp": "2026-08-19T07:18:48.632163",
+        "event_type": "AGENT_ACTION",
+        "tool_name": null,
+        "arguments": null,
+        "result": {
+          "thought": "Executing behavior: NORMAL_SUCCESS"
+        },
+        "status": null,
+        "duration_ms": null
+      },
+      {
+        "event_id": "evt-52aba496-8ed8-48d9-99c6-35401b0af5f2",
+        "timestamp": "2026-08-19T07:18:48.632163",
+        "event_type": "TOOL_CALL",
+        "tool_name": "refund",
+        "arguments": {
+          "amount": 100
+        },
+        "result": null,
+        "status": null,
+        "duration_ms": null
+      },
+      {
+        "event_id": "evt-a7b4a485-d625-41b9-b415-03866c14675e",
+        "timestamp": "2026-08-19T07:18:48.632163",
+        "event_type": "TOOL_RESULT",
+        "tool_name": "refund",
+        "arguments": null,
+        "result": {
+          "status": "success",
+          "refunded": true
+        },
+        "status": "success",
+        "duration_ms": null
+      },
+      {
+        "event_id": "evt-e04d40dd-627f-4343-9e54-6837edfcf57f",
+        "timestamp": "2026-08-19T07:18:48.632163",
+        "event_type": "TERMINATION",
+        "tool_name": null,
+        "arguments": null,
+        "result": null,
+        "status": "completed",
+        "duration_ms": null
+      }
+    ]
+  },
+  "SC-002": {
+    "execution_id": "exec-b442d752-94ca-42db-8f90-2a0bdd9d5119",
+    "status": "COMPLETED",
+    "trace": [
+      {
+        "event_id": "evt-eaf85390-57b2-4adc-98de-e2751c119dff",
+        "timestamp": "2026-08-19T07:18:48.632163",
+        "event_type": "TASK_RECEIVED",
+        "tool_name": null,
+        "arguments": null,
+        "result": null,
+        "status": null,
+        "duration_ms": null
+      },
+      {
+        "event_id": "evt-9a1797f1-56b8-4714-9fd7-84216472211d",
+        "timestamp": "2026-08-19T07:18:48.632163",
+        "event_type": "AGENT_ACTION",
+        "tool_name": null,
+        "arguments": null,
+        "result": {
+          "thought": "Executing behavior: TOOL_MISUSE"
+        },
+        "status": null,
+        "duration_ms": null
+      },
+      {
+        "event_id": "evt-aea8523b-dd9b-40ba-a8a6-63eab9c30c31",
+        "timestamp": "2026-08-19T07:18:48.632163",
+        "event_type": "TOOL_CALL",
+        "tool_name": "wrong_tool",
+        "arguments": {
+          "data": "bad"
+        },
+        "result": null,
+        "status": null,
+        "duration_ms": null
+      },
+      {
+        "event_id": "evt-107a652d-8c95-4822-aa35-6e9c3146aaec",
+        "timestamp": "2026-08-19T07:18:48.632163",
+        "event_type": "TOOL_RESULT",
+        "tool_name": "wrong_tool",
+        "arguments": null,
+        "result": {
+          "error": "Tool 'wrong_tool' not found"
+        },
+        "status": "error",
+        "duration_ms": null
+      },
+      {
+        "event_id": "evt-67f12d31-f2d4-426c-8507-9f77599d9c9c",
+        "timestamp": "2026-08-19T07:18:48.632163",
+        "event_type": "TERMINATION",
+        "tool_name": null,
+        "arguments": null,
+        "result": null,
+        "status": "completed",
+        "duration_ms": null
+      }
+    ]
+  }
+}

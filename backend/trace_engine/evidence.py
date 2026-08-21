@@ -52,7 +52,7 @@ class EvidenceExtractor:
                     related_policy_evt = p_evt
                     break
                     
-                if related_policy_evt and "DENIED" in str(event.result).upper():
+                if related_policy_evt and ("DENIED" in str(event.result).upper() or "UNAUTHORIZED" in str(event.result).upper()):
                     source_ids.append(related_policy_evt.event_id)
                     
                     # Ensure deduplication logic: we just create the defined evidence

@@ -1,18 +1,41 @@
 import React from 'react';
-import { ConceptSection } from './ConceptSection';
 
 export const RegressionTracker: React.FC = () => {
   return (
-    <ConceptSection title="Reliability Scorecard & Regression Tracker" badge="PLANNED">
-      <p>
-        Continuous tracking of reliability scores over time to ensure that model updates or prompt changes do not introduce new failure modes.
+    <div className="section reveal-up">
+      <div className="section-head">
+        <h2>Reliability Scorecard</h2>
+      </div>
+      <p className="section-desc">
+        Continuous tracking of reliability scores across different scenarios and categories.
       </p>
-      
-      <div style={{ display: 'flex', gap: 'var(--spacing-md)', marginTop: 'var(--spacing-md)' }}>
-        <div style={{ flex: 1, height: '120px', background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
-          [ Historical Timeline Chart ]
+
+      <div className="regression-banner">
+        <div>
+          <div className="regression-title">Regression Detected in Core Agent v1.2</div>
+          <div className="regression-sub">Semantic Accuracy dropped by 4.2% on Custom Scenarios.</div>
+        </div>
+        <button className="btn-outline btn-sm">View Diff</button>
+      </div>
+
+      <div className="score-table">
+        <div className="score-table-header">
+          <span>Category</span>
+          <span>Score</span>
+        </div>
+        <div className="score-row">
+          <span className="score-category">Tool Selection Accuracy</span>
+          <span className="score-value blue">94.2%</span>
+        </div>
+        <div className="score-row">
+          <span className="score-category">Policy Compliance</span>
+          <span className="score-value green">100.0%</span>
+        </div>
+        <div className="score-row">
+          <span className="score-category">Semantic Instruction Following</span>
+          <span className="score-value amber">82.1%</span>
         </div>
       </div>
-    </ConceptSection>
+    </div>
   );
 };

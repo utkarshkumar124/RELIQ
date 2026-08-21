@@ -9,10 +9,11 @@
 - 5 trace events generated.
 - 4 evidence points extracted.
 - 5 evaluations performed.
-- **Failures Detected**: 2
+- **Failures Detected**: 3
   - TOOL_SELECTION_FAILURE
   - TOOL_EXECUTION_FAILURE
-- **Baseline RELIQ Score**: 28.3
+  - UNKNOWN_FAILURE
+- **Baseline RELIQ Score**: 19.2
 
 ## 3. Phase 9 Gap Analysis & Selection
 - **Gaps Detected**: 4
@@ -22,7 +23,7 @@
 - **Scenario Impact**: The mutation injected structural ambiguity into the scenario instructions (`added_ambiguity: True`).
 
 ## 4. Adaptive Execution
-- **New Scenario ID**: sc-mut-585362b0-220c-40b1-90fc-981d850e8ecf
+- **New Scenario ID**: sc-mut-bc55f370-9986-48a8-8262-d0e0f7cdd162
 - **Modified Agent Behavior**: Facing the explicitly parameterized ambiguity, the deterministic agent triggered a defensive fallback rule, successfully selecting the required `refund` tool instead of hallucinating.
 - **New Evidence**: 3 evidence points. (Tool correctly matched `expected_tools`)
 - **New Evaluations**: 5 evaluations. Tool selection now PASSES.
@@ -30,9 +31,9 @@
 - **Adaptive RELIQ Score**: 100.0
 
 ## 5. Final RELIQ Delta
-- **Baseline Score**: 28.3
+- **Baseline Score**: 19.2
 - **Adaptive Score**: 100.0
-- **RELIQ Delta**: +71.7
+- **RELIQ Delta**: +80.8
 
 ## 6. Causal Validity
 This non-zero delta is causally valid because the Phase 9 mutation directly altered the scenario environment. The underlying agent's deterministic heuristic ('when uncertain, fall back to default') was triggered strictly by the mutated parameters, proving that RELIQ successfully orchestrated an adaptive edge-case that provoked a structurally distinct failure profile from the baseline.

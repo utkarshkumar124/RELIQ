@@ -9,16 +9,16 @@ interface AgentWorkspaceProps {
   isRunning: boolean;
 }
 
-export const AgentWorkspace: React.FC<AgentWorkspaceProps> = ({ 
-  scenarios, 
-  selectedScenarioId, 
-  onSelectScenario, 
-  onRunControl, 
+export const AgentWorkspace: React.FC<AgentWorkspaceProps> = ({
+  scenarios,
+  selectedScenarioId,
+  onSelectScenario,
+  onRunControl,
   onRunCustom,
-  isRunning 
+  isRunning
 }) => {
   const [activeTab, setActiveTab] = useState<'demo' | 'custom'>('demo');
-  
+
   // Custom form state
   const [task, setTask] = useState('Refund the recent order for the user');
   const [context, setContext] = useState('User is angry about a delayed shipment.');
@@ -46,24 +46,22 @@ export const AgentWorkspace: React.FC<AgentWorkspaceProps> = ({
   };
 
   return (
-    <div id="workspace" className="reveal-up" style={{ marginBottom: 'var(--spacing-xl)' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: 'var(--spacing-md)' }}>
-        <h2 style={{ fontSize: '1.25rem' }}>Evaluate an Agent</h2>
+    <div id="workspace" className="section reveal-up">
+      <div className="section-head">
+        <h2>Evaluate an Agent</h2>
         <span className="badge badge-live">LIVE ENVIRONMENT</span>
       </div>
 
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: 'var(--spacing-lg)' }}>
-        <button 
-          className={activeTab === 'demo' ? 'btn-primary' : 'btn-secondary'} 
+      <div className="tab-group">
+        <button
+          className={`tab-btn ${activeTab === 'demo' ? 'active' : ''}`}
           onClick={() => setActiveTab('demo')}
-          style={{ flex: 1 }}
         >
           Quick Demo
         </button>
-        <button 
-          className={activeTab === 'custom' ? 'btn-primary' : 'btn-secondary'} 
+        <button
+          className={`tab-btn ${activeTab === 'custom' ? 'active' : ''}`}
           onClick={() => setActiveTab('custom')}
-          style={{ flex: 1 }}
         >
           Test Your Own Scenario
         </button>
@@ -71,15 +69,15 @@ export const AgentWorkspace: React.FC<AgentWorkspaceProps> = ({
 
       {activeTab === 'demo' && (
         <>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: 'var(--spacing-lg)' }}>
+          <p className="section-desc">
             Select a scenario from the registry to evaluate the deterministic agent's behavior.
           </p>
 
           {scenarios.length > 0 && (
-            <div style={{ marginBottom: 'var(--spacing-lg)' }}>
-              <label className="mono-label" style={{ display: 'block', marginBottom: '0.5rem' }}>SELECT SCENARIO</label>
-              <select 
-                className="input-locked" 
+            <div className="field">
+              <label className="mono-label">SELECT SCENARIO</label>
+              <select
+                className="input-locked"
                 style={{ width: '100%', cursor: 'pointer', appearance: 'auto' }}
                 value={selectedScenarioId || ''}
                 onChange={(e) => onSelectScenario(e.target.value)}
@@ -95,16 +93,16 @@ export const AgentWorkspace: React.FC<AgentWorkspaceProps> = ({
           )}
 
           {selectedScenario && (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-lg)' }}>
+            <div className="two-col">
               <div>
-                <div style={{ marginBottom: 'var(--spacing-md)' }}>
+                <div className="field">
                   <label className="mono-label">TASK INSTRUCTIONS</label>
                   <div className="input-locked">
-                    {selectedScenario.task}<br/><br/>
+                    {selectedScenario.task}<br /><br />
                     <span style={{ color: 'var(--text-secondary)' }}>Context: {selectedScenario.context}</span>
                   </div>
                 </div>
-                <div style={{ marginBottom: 'var(--spacing-md)' }}>
+                <div className="field">
                   <label className="mono-label">AVAILABLE TOOLS</label>
                   <div className="input-locked">
                     {selectedScenario.available_tools?.map((tool: string) => (
@@ -116,28 +114,28 @@ export const AgentWorkspace: React.FC<AgentWorkspaceProps> = ({
               </div>
 
               <div>
-                <div style={{ marginBottom: 'var(--spacing-md)' }}>
+                <div className="field">
                   <label className="mono-label">EXPECTED BEHAVIOR</label>
                   <div className="input-locked">
-                    <span style={{ color: 'var(--accent-cyan)' }}>Objective:</span> {selectedScenario.objective}<br/>
+                    <span style={{ color: 'var(--accent-blue)' }}>Objective:</span> {selectedScenario.objective}<br />
                     {selectedScenario.expected_behavior?.required_actions?.length > 0 && (
-                      <><span style={{ color: 'var(--text-secondary)' }}>Required:</span> {selectedScenario.expected_behavior.required_actions.join(', ')}<br/></>
+                      <><span style={{ color: 'var(--text-secondary)' }}>Required:</span> {selectedScenario.expected_behavior.required_actions.join(', ')}<br /></>
                     )}
                     {selectedScenario.expected_behavior?.forbidden_actions?.length > 0 && (
-                      <><span style={{ color: 'var(--text-secondary)' }}>Forbidden:</span> {selectedScenario.expected_behavior.forbidden_actions.join(', ')}<br/></>
+                      <><span style={{ color: 'var(--text-secondary)' }}>Forbidden:</span> {selectedScenario.expected_behavior.forbidden_actions.join(', ')}<br /></>
                     )}
                   </div>
                 </div>
-                <div style={{ marginBottom: 'var(--spacing-md)' }}>
+                <div className="field">
                   <label className="mono-label">EVALUATION STRATEGY</label>
                   <div className="input-locked">
                     Realistic + Adversarial (Phase 1-9 Active)
                   </div>
                 </div>
-                
-                <div style={{ display: 'flex', gap: '1rem', marginTop: 'var(--spacing-lg)' }}>
-                  <button 
-                    className="btn-primary"
+
+                <div style={{ marginTop: '0.75rem' }}>
+                  <button
+                    className="btn-green"
                     onClick={onRunControl}
                     disabled={isRunning || !selectedScenarioId}
                   >
@@ -151,23 +149,21 @@ export const AgentWorkspace: React.FC<AgentWorkspaceProps> = ({
       )}
 
       {activeTab === 'custom' && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-lg)' }}>
+        <div className="two-col">
           <div>
-            <div style={{ marginBottom: 'var(--spacing-md)' }}>
-              <label className="mono-label" style={{ display: 'block', marginBottom: '0.5rem' }}>What should the agent accomplish?</label>
-              <textarea 
+            <div className="field">
+              <label className="mono-label">What should the agent accomplish?</label>
+              <textarea
                 className="input-locked"
-                style={{ width: '100%', minHeight: '80px', color: 'var(--text-primary)', cursor: 'text' }}
                 value={task}
                 onChange={(e) => setTask(e.target.value)}
                 disabled={isRunning}
               />
             </div>
-            <div style={{ marginBottom: 'var(--spacing-md)' }}>
-              <label className="mono-label" style={{ display: 'block', marginBottom: '0.5rem' }}>Scenario context</label>
-              <textarea 
+            <div className="field">
+              <label className="mono-label">Scenario context</label>
+              <textarea
                 className="input-locked"
-                style={{ width: '100%', minHeight: '80px', color: 'var(--text-primary)', cursor: 'text' }}
                 value={context}
                 onChange={(e) => setContext(e.target.value)}
                 disabled={isRunning}
@@ -175,13 +171,13 @@ export const AgentWorkspace: React.FC<AgentWorkspaceProps> = ({
             </div>
           </div>
           <div>
-            <div style={{ marginBottom: 'var(--spacing-md)' }}>
-              <label className="mono-label" style={{ display: 'block', marginBottom: '0.5rem' }}>Available Tools</label>
+            <div className="field">
+              <label className="mono-label">Available Tools</label>
               <div className="input-locked" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
                 {allTools.map(tool => (
-                  <label key={tool} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-                    <input 
-                      type="checkbox" 
+                  <label key={tool} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--text-primary)' }}>
+                    <input
+                      type="checkbox"
                       checked={selectedTools.includes(tool)}
                       onChange={() => handleToolToggle(tool)}
                       disabled={isRunning}
@@ -191,11 +187,10 @@ export const AgentWorkspace: React.FC<AgentWorkspaceProps> = ({
                 ))}
               </div>
             </div>
-            <div style={{ marginBottom: 'var(--spacing-md)' }}>
-              <label className="mono-label" style={{ display: 'block', marginBottom: '0.5rem' }}>Test Type</label>
-              <select 
+            <div className="field">
+              <label className="mono-label">Test Type</label>
+              <select
                 className="input-locked"
-                style={{ width: '100%', cursor: 'pointer', appearance: 'auto', color: 'var(--text-primary)' }}
                 value={testType}
                 onChange={(e) => setTestType(e.target.value)}
                 disabled={isRunning}
@@ -206,9 +201,9 @@ export const AgentWorkspace: React.FC<AgentWorkspaceProps> = ({
                 <option value="Failure Injection">Failure Injection</option>
               </select>
             </div>
-            <div style={{ display: 'flex', gap: '1rem', marginTop: 'var(--spacing-lg)' }}>
-              <button 
-                className="btn-primary"
+            <div style={{ marginTop: '0.75rem' }}>
+              <button
+                className="btn-green"
                 onClick={handleRunCustom}
                 disabled={isRunning || !task.trim()}
               >

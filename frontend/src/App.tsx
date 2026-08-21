@@ -1,63 +1,60 @@
-import { useState, useEffect } from 'react'
-import { HeroSection } from './components/HeroSection'
-import { AgentWorkspace } from './components/AgentWorkspace'
-import { ScenarioGeneration } from './components/ScenarioGeneration'
-import { LivePipeline } from './components/LivePipeline'
-import { GuardrailTester } from './components/GuardrailTester'
-import { RegressionTracker } from './components/RegressionTracker'
-import { LiveExecutionState } from './components/LiveExecutionState'
-import { ExecutionDetails } from './components/ExecutionDetails'
-import './index.css'
+import { useState, useEffect } from 'react';
+import { Sidebar } from './components/Sidebar';
+import { Topbar } from './components/Topbar';
+import { OverviewView } from './components/OverviewView';
+import { ScenariosView } from './components/ScenariosView';
+import { TracesView } from './components/TracesView';
+import { FailuresView } from './components/FailuresView';
+import { ReportView } from './components/ReportView';
+import './index.css';
+
+type NavTab = 'overview' | 'scenarios' | 'traces' | 'failures' | 'report';
 
 function App() {
+  const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [data, setData] = useState<any>(null);
+  const [runHistory, setRunHistory] = useState<any[]>([]);
   const [mode, setMode] = useState<'idle' | 'running' | 'finished'>('idle');
   const [error, setError] = useState<string | null>(null);
   const [scenarios, setScenarios] = useState<any[]>([]);
-  const [selectedScenarioId, setSelectedScenarioId] = useState<string | null>(null);
+  const [selectedScenarioId, setSelectedScenarioId] = useState<string>('SC-001');
+  const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
 
   useEffect(() => {
     fetch('/api/v1/scenarios')
-      .then(res => res.json())
-      .then(data => {
-        setScenarios(data);
-        if (data && data.length > 0) {
-          setSelectedScenarioId(data[0].scenario_id);
+      .then((res) => res.json())
+      .then((resData) => {
+        setScenarios(resData);
+        if (resData && resData.length > 0) {
+          setSelectedScenarioId(resData[0].scenario_id);
         }
       })
-      .catch(err => {
-        console.error("Failed to fetch scenarios", err);
+      .catch((err) => {
+        console.error('Failed to fetch scenarios', err);
       });
   }, []);
 
-  const runEvaluation = async () => {
-    if (!selectedScenarioId) return;
-    
+  const runEvaluation = async (scenarioIdOverride?: string) => {
+    const scId = scenarioIdOverride || selectedScenarioId || 'SC-001';
     setMode('running');
     setError(null);
-    setData(null);
-    
+
     try {
       const res = await fetch('/api/v1/evaluations', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ scenario_id: selectedScenarioId })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scenario_id: scId })
       });
       if (!res.ok) {
         throw new Error(`API returned status ${res.status}`);
       }
       const json = await res.json();
-      
+      json.scenario_id = scId; // tag for UI
+      json.run_id = `run-${Date.now()}`;
       setData(json);
+      setRunHistory(prev => [json, ...prev]);
       setMode('finished');
-      
-      // Scroll to architecture view automatically when data loads
-      setTimeout(() => {
-        document.getElementById('architecture')?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-
+      setActiveTab('traces'); // Smoothly jump to traces to see live replay
     } catch (err: any) {
       console.error(err);
       setError(err.message || 'Failed to fetch evaluation data from API.');
@@ -68,30 +65,24 @@ function App() {
   const runCustomEvaluation = async (customData: any) => {
     setMode('running');
     setError(null);
-    setData(null);
-    
+
     try {
       const res = await fetch('/api/v1/evaluations/custom', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(customData)
       });
-      
       const json = await res.json();
-      
       if (!res.ok) {
         throw new Error(json.detail || `API returned status ${res.status}`);
       }
-      
+      json.scenario_id = 'SC-CUSTOM'; // tag for UI
+      json.run_id = `run-${Date.now()}`;
       setData(json);
+      setRunHistory(prev => [json, ...prev]);
+      setSelectedScenarioId('SC-CUSTOM');
       setMode('finished');
-      
-      setTimeout(() => {
-        document.getElementById('architecture')?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-
+      setActiveTab('traces');
     } catch (err: any) {
       console.error(err);
       setError(err.message || 'Failed to run custom evaluation.');
@@ -101,41 +92,98 @@ function App() {
 
   const isRunning = mode === 'running';
 
+  // Compute total blockers from the active evaluation data
+  let failureCount = 0;
+  if (data && data.adaptive && data.adaptive.evaluations) {
+    failureCount = data.adaptive.evaluations.filter((e: any) => e.outcome === 'FAIL').length;
+  }
+
   return (
-    <div className="container">
-      <HeroSection />
-      
-      <AgentWorkspace 
-        scenarios={scenarios}
-        selectedScenarioId={selectedScenarioId}
-        onSelectScenario={setSelectedScenarioId}
-        onRunControl={runEvaluation} 
-        onRunCustom={runCustomEvaluation}
-        isRunning={isRunning} 
+    <div className="app-shell">
+      {/* Sentinel Sidebar branded as RELIQ */}
+      <Sidebar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        failureCount={failureCount}
       />
-      
-      <ScenarioGeneration />
 
-      {error && (
-        <div style={{ color: 'var(--accent-fail)', fontFamily: 'var(--font-mono)', fontSize: '0.85rem', marginTop: 'var(--spacing-md)' }}>
-          [ERROR] {error}
-        </div>
-      )}
+      {/* Main Content Area with Topbar */}
+      <main className="main">
+        <Topbar
+          activeTab={activeTab}
+          onRunEvaluation={() => runEvaluation()}
+          onOpenReport={() => setActiveTab('report')}
+          isRunning={isRunning}
+        />
 
-      {isRunning && <LiveExecutionState />}
+        {error && (
+          <div style={{
+            background: '#3c2526',
+            color: 'var(--red)',
+            padding: '12px 42px',
+            borderBottom: '1px solid var(--line)',
+            fontSize: '12px',
+            fontFamily: 'var(--font-mono)'
+          }}>
+            [EVALUATION ERROR] {error}
+          </div>
+        )}
 
-      {data && mode === 'finished' && (
-        <>
-          <LivePipeline data={data} mode="negative" />
-          <ExecutionDetails data={data} />
-        </>
-      )}
+        {/* View Router */}
+        {activeTab === 'overview' && (
+          <OverviewView
+            evaluationData={data}
+            runHistory={runHistory}
+            onRunEvaluation={() => runEvaluation()}
+            onViewScenarios={() => setActiveTab('scenarios')}
+            onViewBlockers={() => setActiveTab('failures')}
+            onSelectScenarioTrace={(id, runId) => {
+              setSelectedScenarioId(id);
+              if (runId) setSelectedRunId(runId);
+              setActiveTab('traces');
+            }}
+            isRunning={isRunning}
+          />
+        )}
 
-      <GuardrailTester />
-      <RegressionTracker />
+        {activeTab === 'scenarios' && (
+          <ScenariosView
+            scenarios={scenarios}
+            selectedScenarioId={selectedScenarioId}
+            onSelectScenario={(id) => setSelectedScenarioId(id)}
+            onRunControl={() => runEvaluation(selectedScenarioId)}
+            onRunCustom={runCustomEvaluation}
+            isRunning={isRunning}
+          />
+        )}
 
+        {activeTab === 'traces' && (
+          <TracesView
+            evaluationData={data}
+            runHistory={runHistory}
+            selectedScenarioId={selectedScenarioId}
+            selectedRunId={selectedRunId}
+            onSelectRun={(id) => setSelectedRunId(id)}
+          />
+        )}
+
+        {activeTab === 'failures' && (
+          <FailuresView
+            evaluationData={data}
+            onInspectTrace={(id, runId) => {
+              setSelectedScenarioId(id);
+              if (runId) setSelectedRunId(runId);
+              setActiveTab('traces');
+            }}
+          />
+        )}
+
+        {activeTab === 'report' && (
+          <ReportView evaluationData={data} />
+        )}
+      </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

@@ -2,9 +2,15 @@
 echo Starting RELIQ Servers...
 
 echo Starting Backend on port 8000...
-start "RELIQ Backend" cmd /k "cd backend && call venv\Scripts\activate.bat && set PYTHONPATH=%%CD%% && uvicorn app.main:app --port 8000 --reload"
+start "RELIQ Backend" cmd /k "cd /d "%~dp0backend" && call venv\Scripts\activate.bat && set PYTHONPATH=%%CD%% && uvicorn app.main:app --port 8000 --reload"
 
-echo Starting Frontend...
-start "RELIQ Frontend" cmd /k "cd frontend && npm run dev"
+echo Starting Frontend on port 5173...
+start "RELIQ Frontend" cmd /k "cd /d "%~dp0frontend" && npm run dev"
 
-echo RELIQ is starting up! The frontend will be available at http://localhost:5173/
+echo Waiting for servers to initialize...
+timeout /t 3 /nobreak >nul
+
+echo Opening browser at http://localhost:5173/ ...
+start http://localhost:5173/
+
+echo RELIQ is running!

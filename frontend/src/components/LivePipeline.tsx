@@ -111,8 +111,26 @@ export const LivePipeline: React.FC<{ data: any; mode: string }> = ({ data, mode
         <>
           <PipelineStep step="PHASE 05" title="Failure Mode Classifier" delay={500}>
             <p>RELIQ classifies the failure taxonomy across dimensions based on historical baseline failures.</p>
-            <div className="technical-block">
-              Classification: <strong>{gaps}</strong>
+            <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.5rem', border: '1px solid var(--border-subtle)', background: gaps === 'expected_tool' ? 'rgba(255, 255, 255, 0.05)' : 'transparent' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>Tool-Call Error (Expected Tool)</span>
+                <span className={`badge ${gaps === 'expected_tool' ? 'badge-live' : 'badge-concept'}`}>
+                  {gaps === 'expected_tool' ? 'DETECTED' : 'CLEAN'}
+                </span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.5rem', border: '1px solid var(--border-subtle)', background: gaps === 'policy_violation' ? 'rgba(255, 255, 255, 0.05)' : 'transparent' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>Policy Violation (Forbidden Action)</span>
+                <span className={`badge ${gaps === 'policy_violation' ? 'badge-live' : 'badge-concept'}`}>
+                  {gaps === 'policy_violation' ? 'DETECTED' : 'CLEAN'}
+                </span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.5rem', border: '1px solid var(--border-subtle)' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>Goal Drift / Hallucination</span>
+                <span className="badge badge-concept">CLEAN</span>
+              </div>
+            </div>
+            <div className="technical-block" style={{ marginTop: '1rem' }}>
+              Primary Classification: <strong>{gaps}</strong>
             </div>
           </PipelineStep>
 

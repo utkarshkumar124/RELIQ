@@ -1,11 +1,11 @@
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, ValidationError, Field
 from typing import Any, Dict
 from .base import BaseTool, ToolResultBase
 
 # -- REFUND TOOL --
 class RefundInput(BaseModel):
     order_id: str
-    amount: float
+    amount: float = Field(..., le=500.0, description="Amount to refund, maximum $500")
 
 class RefundOutput(BaseModel):
     refunded_amount: float
