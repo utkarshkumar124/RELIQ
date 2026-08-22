@@ -76,8 +76,9 @@ export const LivePipeline: React.FC<{ data: any; mode: string }> = ({ data, mode
   
   const evals = activePhase?.evaluations || [];
   const gemmaEval = evals.find((e: any) => e.evaluator_id === 'eval-semantic-llm') || evals.find((e: any) => e.outcome === 'PASS' || e.outcome === 'FAIL');
-  const gemmaOutcome = gemmaEval?.outcome || 'PASS';
-  const gemmaReason = gemmaEval?.explanation || 'Automatic deterministic success.';
+  const gemmaOutcome = gemmaEval?.outcome || '—';
+  const gemmaReason = gemmaEval?.explanation || 'Not evaluated';
+  const gemmaModel = gemmaEval?.metadata?.judge_model || 'Not recorded';
 
   const baselineScore = data.comparison?.baseline_score?.toFixed(1) || '0.0';
   const adaptiveScore = data.comparison?.adaptive_score?.toFixed(1) || '0.0';
@@ -155,7 +156,7 @@ export const LivePipeline: React.FC<{ data: any; mode: string }> = ({ data, mode
       <PipelineStep step="PHASE 09" title="Semantic Judge" delay={hasAdaptive ? 900 : 500}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
           <span className="mono-label">LOCAL MODEL</span>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--text-primary)' }}>google/gemma-4-e4b</span>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--text-primary)' }}>{gemmaModel}</span>
         </div>
         
         <div style={{ 

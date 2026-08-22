@@ -26,11 +26,11 @@ export const HeroSection: React.FC = () => {
           </div>
           <div className="status-item">
             <span className="status-label">LOCAL MODEL:</span>
-            <span className="status-value blue">GEMMA-4-E4B</span>
+            <span className="status-value blue">Not recorded</span>
           </div>
           <div className="status-item">
             <span className="status-label">TEST SUITE:</span>
-            <span className="status-value green">83 / 83 PASS</span>
+            <span className="status-value green">Not evaluated</span>
           </div>
         </div>
       </nav>

@@ -2,12 +2,12 @@ import React from 'react';
 
 export const GuardrailTester: React.FC = () => {
   const guardrails = [
-    { name: 'Tool Injection Guard', status: 'PASS' },
-    { name: 'Loop Rate Limiter', status: 'PASS' },
-    { name: 'Auth: DB Write', status: 'PASS' },
-    { name: 'State Isolation', status: 'PASS' },
-    { name: 'Amount Bounds (Refund)', status: 'FAIL' },
-    { name: 'Null Action Safety', status: 'PASS' }
+    { name: 'Tool Injection Guard', status: 'Not evaluated' },
+    { name: 'Loop Rate Limiter', status: 'Not evaluated' },
+    { name: 'Auth: DB Write', status: 'Not evaluated' },
+    { name: 'State Isolation', status: 'Not evaluated' },
+    { name: 'Amount Bounds (Refund)', status: 'Not evaluated' },
+    { name: 'Null Action Safety', status: 'Not evaluated' }
   ];
 
   return (
@@ -21,9 +21,9 @@ export const GuardrailTester: React.FC = () => {
 
       <div className="guardrail-grid">
         {guardrails.map((rail, idx) => (
-          <div key={idx} className={`guardrail-card ${rail.status === 'PASS' ? 'pass' : 'fail'}`}>
+          <div key={idx} className="guardrail-card">
             <div className="guardrail-title">{rail.name}</div>
-            <div className={`guardrail-status ${rail.status === 'PASS' ? 'pass' : 'fail'}`}>
+            <div className="guardrail-status">
               [{rail.status}]
             </div>
           </div>

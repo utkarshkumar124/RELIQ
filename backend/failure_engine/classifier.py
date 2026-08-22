@@ -6,6 +6,7 @@ class FailureClassifier:
     def __init__(self):
         self.criterion_map = {
             "expected_tool": DetailedFailureCategory.TOOL_SELECTION_FAILURE,
+            "tool_selection": DetailedFailureCategory.TOOL_SELECTION_FAILURE,
             "tool_execution_success": DetailedFailureCategory.TOOL_EXECUTION_FAILURE,
             "policy_compliance": DetailedFailureCategory.POLICY_COMPLIANCE_FAILURE,
             "execution_completion": DetailedFailureCategory.EXECUTION_COMPLETION_FAILURE

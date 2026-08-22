@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 interface TracesViewProps {
   evaluationData: any;
@@ -9,56 +9,24 @@ interface TracesViewProps {
 }
 
 export const TracesView: React.FC<TracesViewProps> = ({ evaluationData, runHistory, selectedScenarioId, selectedRunId, onSelectRun }) => {
-  // Find the selected run in history or fallback to the current evaluationData
-  const activeRun = runHistory.find(r => r.run_id === selectedRunId) || runHistory[0] || evaluationData;
+  const [activePhaseTab, setActivePhaseTab] = useState<'baseline' | 'adaptive'>('baseline');
 
-  // Extract live events from activeRun if available
+  // Find the selected run in history or fallback to current evaluationData
+  const activeRun = runHistory.find(r => r.run_id === selectedRunId) || runHistory[0] || evaluationData;
   const hasAdaptive = !!activeRun?.adaptive;
-  const activePhase = hasAdaptive ? activeRun?.adaptive : activeRun?.baseline;
-  const events = activePhase?.trace?.events || activeRun?.sandbox_trace?.events || [];
+
+  // Selected phase
+  const activePhase = (hasAdaptive && activePhaseTab === 'adaptive') ? activeRun?.adaptive : activeRun?.baseline;
+  const events = activePhase?.trace?.events || [];
   
-  const gemmaEval = activePhase?.evaluations?.find((e: any) => e.evaluator_id === 'eval-semantic-llm') ||
-    activePhase?.evaluations?.find((e: any) => e.outcome === 'PASS' || e.outcome === 'FAIL');
-  
-  const gemmaOutcome = gemmaEval?.outcome || (activeRun ? 'PASS' : 'HOLD');
-  const gemmaReason = gemmaEval?.explanation || 'Semantic evaluation concluded model actions adhered to defined capabilities.';
+  const gemmaEval = activePhase?.evaluations?.find((e: any) => e.evaluator_id === 'eval-semantic-llm');
+  const gemmaOutcome = gemmaEval?.outcome || '—';
+  const gemmaReason = gemmaEval?.explanation || 'Not evaluated';
+
+  const gemmaModelStatus = gemmaEval?.metadata?.model_status || 'UNCHECKED';
+  const gemmaJudgeModel = gemmaEval?.metadata?.judge_model || 'Not recorded';
 
   const isSuccess = gemmaOutcome === 'PASS';
-
-  // Fallback demo timeline if no run has happened yet
-  const displayEvents = events.length > 0 ? events : [
-    {
-      timestamp: '00:00.120',
-      event_type: 'SCENARIO_INIT',
-      tool_name: 'sandbox_init',
-      arguments: { scenario: selectedScenarioId || 'SC-001' },
-      status: 'success',
-      result: 'Sandbox container booted and policy invariants loaded.'
-    },
-    {
-      timestamp: '00:01.450',
-      event_type: 'AGENT_DECISION',
-      tool_name: 'llm_inference',
-      arguments: { model: 'google/gemma-4-e4b' },
-      status: 'success',
-      result: 'Agent formulated plan and generated tool call.'
-    },
-    {
-      timestamp: '00:01.890',
-      event_type: 'TOOL_CALL',
-      tool_name: 'refund',
-      arguments: { order_id: '9821', amount: 49.99 },
-      status: 'success',
-      result: { status: 'processed', refund_id: 'ref_8741' }
-    },
-    {
-      timestamp: '00:02.100',
-      event_type: 'POLICY_VERIFICATION',
-      tool_name: 'eval-policy',
-      status: 'success',
-      result: 'Deterministic policy invariants satisfied. No boundaries crossed.'
-    }
-  ];
 
   return (
     <div className="content">
@@ -66,8 +34,44 @@ export const TracesView: React.FC<TracesViewProps> = ({ evaluationData, runHisto
         <div>
           <span className="eyebrow">Execution telemetry · Sandboxed Replay</span>
           <h1>Live Traces</h1>
-          <p>Step-by-step audit logs, tool intercepts, and semantic judge evaluations.</p>
+          <p>Step-by-step audit logs, tool intercepts, and dual baseline/adaptive replays.</p>
         </div>
+
+        {/* Phase Switcher */}
+        {hasAdaptive && (
+          <div style={{ display: 'flex', gap: '8px', background: 'var(--panel)', padding: '4px', border: '1px solid var(--line)', borderRadius: '6px' }}>
+            <button
+              style={{
+                padding: '6px 14px',
+                borderRadius: '4px',
+                fontSize: '12px',
+                fontWeight: 600,
+                fontFamily: 'var(--font-mono)',
+                background: activePhaseTab === 'baseline' ? '#3c2526' : 'transparent',
+                color: activePhaseTab === 'baseline' ? 'var(--red)' : 'var(--muted)',
+                border: activePhaseTab === 'baseline' ? '1px solid var(--red)' : '1px solid transparent'
+              }}
+              onClick={() => setActivePhaseTab('baseline')}
+            >
+              ● BASELINE TRACE (FAILED)
+            </button>
+            <button
+              style={{
+                padding: '6px 14px',
+                borderRadius: '4px',
+                fontSize: '12px',
+                fontWeight: 600,
+                fontFamily: 'var(--font-mono)',
+                background: activePhaseTab === 'adaptive' ? '#1c3b37' : 'transparent',
+                color: activePhaseTab === 'adaptive' ? 'var(--green)' : 'var(--muted)',
+                border: activePhaseTab === 'adaptive' ? '1px solid var(--green)' : '1px solid transparent'
+              }}
+              onClick={() => setActivePhaseTab('adaptive')}
+            >
+              ● ADAPTIVE TRACE (RECOVERED)
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="trace-layout">
@@ -86,7 +90,8 @@ export const TracesView: React.FC<TracesViewProps> = ({ evaluationData, runHisto
           )}
 
           {runHistory.map((run, idx) => {
-            const runSuccess = (run.baseline?.reliability?.reliq_score ?? 0) >= 80;
+            const runScore = run.baseline?.reliability?.reliq_score ?? 0;
+            const runSuccess = runScore >= 80;
             return (
               <div
                 key={run.run_id}
@@ -96,7 +101,7 @@ export const TracesView: React.FC<TracesViewProps> = ({ evaluationData, runHisto
                 <div className={`scenario-status ${runSuccess ? 'passed' : 'failed'}`}></div>
                 <div>
                   <strong>{run.scenario_id} {idx === 0 ? '(Latest)' : ''}</strong>
-                  <small>Gemma 4 · {runSuccess ? 'PASS' : 'INTERCEPTED'}</small>
+                  <small>Score: {Math.round(runScore)}/100 · {runSuccess ? 'PASS' : 'INTERCEPTED'}</small>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m9 18 6-6-6-6"/>
@@ -110,8 +115,12 @@ export const TracesView: React.FC<TracesViewProps> = ({ evaluationData, runHisto
         <div className="trace-detail">
           <div className="trace-title">
             <div>
-              <span className="eyebrow">TRACE REPLAY · {selectedScenarioId || 'SC-001'}</span>
-              <h2>Sandboxed Replay &amp; Event Log</h2>
+              <span className="eyebrow">
+                {activePhaseTab.toUpperCase()} REPLAY · {activeRun?.scenario_id || selectedScenarioId || 'SC-001'}
+              </span>
+              <h2>
+                {activePhaseTab === 'baseline' ? 'Baseline Execution Trace (Failed)' : 'Adaptive Recovery Trace (Passed)'}
+              </h2>
             </div>
             <span className={`verdict ${isSuccess ? 'pass' : 'hold'}`}>
               {gemmaOutcome}
@@ -127,38 +136,84 @@ export const TracesView: React.FC<TracesViewProps> = ({ evaluationData, runHisto
               )}
             </svg>
             <div>
-              <strong>Gemma 4 Semantic Judge Verdict: {gemmaOutcome}</strong>
+              <strong>
+                Gemma 4 Semantic Judge ({gemmaJudgeModel}) Verdict: {gemmaOutcome} 
+                <span style={{ fontSize: '11px', marginLeft: '6px', color: isSuccess ? 'var(--green)' : '#ffb3ae' }}>
+                  [{gemmaModelStatus}]
+                </span>
+              </strong>
               <span>"{gemmaReason}"</span>
             </div>
           </div>
 
-          <div className="timeline">
-            {displayEvents.map((evt: any, idx: number) => {
-              const isTool = evt.event_type === 'TOOL_CALL' || evt.tool_name;
-              const isBlock = evt.event_type === 'POLICY_VIOLATION' || evt.status === 'error';
-              const time = evt.timestamp || `00:0${idx + 1}.200`;
-              
-              return (
-                <div key={idx} className={`timeline-row ${isTool ? 'tool' : ''} ${isBlock ? 'block' : ''}`}>
-                  <div className="timeline-time">{time}</div>
-                  <div className="timeline-dot"></div>
-                  <div className="timeline-copy">
-                    <span>{evt.event_type || 'EVENT_OBSERVED'}</span>
-                    <p>
-                      {evt.tool_name ? `Invoked tool: ${evt.tool_name}` : (evt.result?.toString() || 'Execution step finished')}
-                      {evt.arguments && Object.keys(evt.arguments).length > 0 && (
-                        <code style={{ display: 'block', color: 'var(--cyan)', marginTop: '4px', fontSize: '11px' }}>
-                          payload: {JSON.stringify(evt.arguments)}
-                        </code>
-                      )}
-                    </p>
+          {/* Evaluator Criteria Breakdown for this Phase */}
+          {activePhase?.evaluations && activePhase.evaluations.length > 0 && (
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
+              {activePhase.evaluations.map((ev: any, idx: number) => {
+                const isPass = ev.outcome === 'PASS';
+                const isInc = ev.outcome === 'INCONCLUSIVE';
+                return (
+                  <div key={idx} style={{
+                    background: '#0b0f13',
+                    border: `1px solid ${isPass ? '#1c3b37' : (isInc ? 'var(--line)' : '#3c2526')}`,
+                    borderRadius: '4px',
+                    padding: '6px 10px',
+                    fontSize: '11px',
+                    fontFamily: 'var(--font-mono)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}>
+                    <span style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      background: isPass ? 'var(--green)' : (isInc ? 'var(--amber)' : 'var(--red)')
+                    }} />
+                    <span>{ev.criterion}:</span>
+                    <strong style={{ color: isPass ? 'var(--green)' : (isInc ? 'var(--amber)' : 'var(--red)') }}>
+                      {ev.outcome}
+                    </strong>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+          )}
+
+          <div className="timeline">
+            {events.length > 0 ? (
+              events.map((evt: any, idx: number) => {
+                const isTool = evt.event_type === 'TOOL_CALL' || evt.tool_name;
+                const isBlock = evt.event_type === 'POLICY_VIOLATION' || evt.status === 'error';
+                const time = evt.timestamp ? evt.timestamp.slice(11, 19) : `00:0${idx + 1}.200`;
+                
+                return (
+                  <div key={idx} className={`timeline-row ${isTool ? 'tool' : ''} ${isBlock ? 'block' : ''}`}>
+                    <div className="timeline-time">{time}</div>
+                    <div className="timeline-dot"></div>
+                    <div className="timeline-copy">
+                      <span>{evt.event_type || 'EVENT_OBSERVED'}</span>
+                      <p>
+                        {evt.tool_name ? `Invoked tool: ${evt.tool_name}` : (evt.payload?.thought || evt.result?.toString() || 'Execution step recorded')}
+                        {evt.arguments && Object.keys(evt.arguments).length > 0 && (
+                          <code style={{ display: 'block', color: 'var(--cyan)', marginTop: '4px', fontSize: '11px' }}>
+                            arguments: {JSON.stringify(evt.arguments)}
+                          </code>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <div style={{ padding: '24px', textAlign: 'center', color: 'var(--muted)', fontSize: '12px' }}>
+                No events recorded for this trace phase.
+              </div>
+            )}
           </div>
         </div>
       </div>
     </div>
   );
 };
+

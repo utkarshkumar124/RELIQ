@@ -57,6 +57,18 @@ def test_tool_selection_classification():
     assert failures[0].category == DetailedFailureCategory.TOOL_SELECTION_FAILURE.value
     assert failures[0].primary_cause == "EXPECTED_TOOL_MISMATCH"
 
+def test_tool_selection_criterion_classification():
+    scen = create_mock_scenario()
+    ev = Evaluation(
+        evaluation_id="ev-2", execution_id="ex-1", scenario_id="s-1",
+        outcome=EvaluationOutcome.FAIL, criterion="tool_selection"
+    )
+    engine = FailureEngine()
+    failures = engine.process(scen, [ev])
+    assert len(failures) == 1
+    assert failures[0].category == DetailedFailureCategory.TOOL_SELECTION_FAILURE.value
+    assert failures[0].primary_cause == "EXPECTED_TOOL_MISMATCH"
+
 def test_tool_execution_classification():
     scen = create_mock_scenario()
     ev = Evaluation(

@@ -54,7 +54,6 @@ function App() {
       setData(json);
       setRunHistory(prev => [json, ...prev]);
       setMode('finished');
-      setActiveTab('traces'); // Smoothly jump to traces to see live replay
     } catch (err: any) {
       console.error(err);
       setError(err.message || 'Failed to fetch evaluation data from API.');
@@ -82,7 +81,6 @@ function App() {
       setRunHistory(prev => [json, ...prev]);
       setSelectedScenarioId('SC-CUSTOM');
       setMode('finished');
-      setActiveTab('traces');
     } catch (err: any) {
       console.error(err);
       setError(err.message || 'Failed to run custom evaluation.');
@@ -92,10 +90,12 @@ function App() {
 
   const isRunning = mode === 'running';
 
-  // Compute total blockers from the active evaluation data
+  // Compute total blockers from the active baseline failure data (preserved across adaptive success)
   let failureCount = 0;
-  if (data && data.adaptive && data.adaptive.evaluations) {
-    failureCount = data.adaptive.evaluations.filter((e: any) => e.outcome === 'FAIL').length;
+  if (data && data.baseline && data.baseline.failures) {
+    failureCount = data.baseline.failures.length;
+  } else if (data && data.baseline && data.baseline.evaluations) {
+    failureCount = data.baseline.evaluations.filter((e: any) => e.outcome === 'FAIL').length;
   }
 
   return (
@@ -150,6 +150,7 @@ function App() {
           <ScenariosView
             scenarios={scenarios}
             selectedScenarioId={selectedScenarioId}
+            runHistory={runHistory}
             onSelectScenario={(id) => setSelectedScenarioId(id)}
             onRunControl={() => runEvaluation(selectedScenarioId)}
             onRunCustom={runCustomEvaluation}

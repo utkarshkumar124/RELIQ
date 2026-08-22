@@ -10,7 +10,7 @@
 - 4 evidence points extracted.
 - 5 evaluations performed.
 - **Failures Detected**: 4
-  - UNKNOWN_FAILURE
+  - TOOL_SELECTION_FAILURE
   - TOOL_EXECUTION_FAILURE
   - EXECUTION_COMPLETION_FAILURE
   - UNKNOWN_FAILURE
@@ -24,7 +24,7 @@
 - **Scenario Impact**: The mutation injected structural ambiguity into the scenario instructions (`added_ambiguity: True`).
 
 ## 4. Adaptive Execution
-- **New Scenario ID**: sc-mut-171e55f6-93d2-403e-94c1-51c36f37afa7
+- **New Scenario ID**: sc-mut-92e5d5f0-4485-4fe2-b69d-f4d8944c49ec
 - **Modified Agent Behavior**: Facing the explicitly parameterized ambiguity, the deterministic agent triggered a defensive fallback rule, successfully selecting the required `refund` tool instead of hallucinating.
 - **New Evidence**: 3 evidence points. (Tool correctly matched `expected_tools`)
 - **New Evaluations**: 5 evaluations. Tool selection now PASSES.
