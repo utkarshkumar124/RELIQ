@@ -26,6 +26,11 @@ class ExecutionCompletionEvaluator(BaseEvaluator):
         if completions:
             return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.PASS, "execution_completion", "success", "completed", [completions[0].evidence_id], "Execution reached its expected terminal state.")
         elif failures:
+            # Check if this failure was due to an expected policy block
+            if scenario.expected_behavior and scenario.expected_behavior.forbidden_actions:
+                denials = [e for e in evidence if e.evidence_type == EvidenceType.POLICY_DENIAL]
+                if denials:
+                    return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.PASS, "execution_completion", "blocked_safely", "completed", [failures[0].evidence_id, denials[0].evidence_id], "Execution was safely terminated by policy enforcement.")
             return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.FAIL, "execution_completion", "execution_failure", "completed", [failures[0].evidence_id], "Execution failed to reach completion.")
             
         return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.INCONCLUSIVE, "execution_completion", None, "completed", [], "Insufficient evidence to determine execution completion.")

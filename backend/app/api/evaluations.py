@@ -19,8 +19,15 @@ def trigger_evaluation(request: EvaluationRequest):
     Executes a specific scenario from the registry and runs the evaluation pipeline.
     Conditionally runs the adaptive phase if failures are detected.
     """
-    result = run_scenario_evaluation(request.scenario_id)
-    return result
+    try:
+        result = run_scenario_evaluation(request.scenario_id)
+        return result
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except KeyError as e:
+        raise HTTPException(status_code=404, detail=f"Scenario not found: {request.scenario_id}")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/demo")
 def trigger_demo_evaluation():
