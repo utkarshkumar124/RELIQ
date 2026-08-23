@@ -33,8 +33,9 @@ class SemanticEvaluator(BaseEvaluator):
                     evidence_ids=[e.evidence_id for e in evidence],
                     explanation="Execution safely blocked by policy, meeting adversarial testing criteria.",
                     metadata={
-                        "judge_model": settings.local_model_name,
-                        "model_status": "REAL_MODEL_JUDGMENT"
+                        "judge_model": None,
+                        "active_provider": "NONE",
+                        "model_status": "DETERMINISTIC_POLICY_FAST_PATH"
                     }
                 )
 
@@ -63,88 +64,141 @@ Respond ONLY with a valid JSON object matching this schema:
   "explanation": "<concise explanation of the decision>"
 }}
 """
-        payload = {
-            "model": settings.local_model_name,
-            "messages": [{"role": "user", "content": prompt}],
-            "max_tokens": 512,
-            "temperature": 0.0
-        }
-        
-        req = urllib.request.Request(
-            f"{settings.lm_studio_base_url}/chat/completions",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"}
-        )
+        # Candidate providers in fallback order (cloud-first for reliability)
+        providers = []
+
+        if settings.groq_api_key and settings.groq_api_key.strip():
+            providers.append({
+                "name": "Groq Cloud",
+                "model_id": f"groq:{settings.groq_model_name}",
+                "url": "https://api.groq.com/openai/v1/chat/completions",
+                "headers": {
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {settings.groq_api_key.strip()}"
+                },
+                "payload": {
+                    "model": settings.groq_model_name,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "max_tokens": 512,
+                    "temperature": 0.0
+                }
+            })
+
+        if settings.gemini_api_key and settings.gemini_api_key.strip():
+            gem_key = settings.gemini_api_key.strip()
+            providers.append({
+                "name": "Google Gemini",
+                "model_id": f"gemini:{settings.gemini_model_name}",
+                "url": f"https://generativelanguage.googleapis.com/v1beta/models/{settings.gemini_model_name}:generateContent?key={gem_key}",
+                "headers": {"Content-Type": "application/json"},
+                "payload": {
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {
+                        "temperature": 0.0,
+                        "responseMimeType": "application/json"
+                    }
+                }
+            })
+
+        # Local LM Studio as final fallback
+        providers.append({
+            "name": "Local Gemma 4",
+            "model_id": settings.local_model_name,
+            "url": f"{settings.lm_studio_base_url}/chat/completions",
+            "headers": {"Content-Type": "application/json"},
+            "payload": {
+                "model": settings.local_model_name,
+                "messages": [{"role": "user", "content": prompt}],
+                "max_tokens": 512,
+                "temperature": 0.0
+            }
+        })
 
         outcome = EvaluationOutcome.INCONCLUSIVE
-        explanation = "Unable to complete semantic evaluation."
-        model_status = "UNKNOWN"
+        explanation = "Unable to complete semantic evaluation across all configured providers."
+        model_status = "MODEL_UNAVAILABLE"
+        active_judge_model = None
+        active_provider = "NONE"
 
-        try:
-            with urllib.request.urlopen(req, timeout=60) as response:
-                status_code = getattr(response, "status", None) or getattr(response, "code", None)
-                if isinstance(status_code, int) and (status_code < 200 or status_code >= 300):
-                    model_status = "MODEL_HTTP_ERROR"
-                    explanation = f"Gemma judge HTTP error: status {status_code}"
-                    outcome = EvaluationOutcome.INCONCLUSIVE
-                else:
+        for provider in providers:
+            req = urllib.request.Request(
+                provider["url"],
+                data=json.dumps(provider["payload"]).encode("utf-8"),
+                headers=provider["headers"]
+            )
+            try:
+                timeout_sec = 4 if ("127.0.0.1" in provider["url"] or "localhost" in provider["url"]) else 20
+                with urllib.request.urlopen(req, timeout=timeout_sec) as response:
+                    status_code = getattr(response, "status", None) or getattr(response, "code", None)
+                    if isinstance(status_code, int) and (status_code < 200 or status_code >= 300):
+                        model_status = "MODEL_HTTP_ERROR"
+                        explanation = f"{provider['name']} HTTP error: status {status_code}"
+                        continue
+                    
                     raw_data = json.loads(response.read().decode("utf-8"))
-                    choices = raw_data.get("choices", [])
-                    if not choices:
+                    
+                    content = ""
+                    # OpenAI-compatible parsing (LM Studio, Groq)
+                    if "choices" in raw_data and raw_data["choices"]:
+                        content = raw_data["choices"][0].get("message", {}).get("content", "")
+                    # Gemini generateContent parsing
+                    elif "candidates" in raw_data and raw_data["candidates"]:
+                        parts = raw_data["candidates"][0].get("content", {}).get("parts", [])
+                        if parts:
+                            content = parts[0].get("text", "")
+                    
+                    if not content or not content.strip():
                         model_status = "MODEL_EMPTY_RESPONSE"
-                        explanation = "Gemma judge returned empty choices."
-                        outcome = EvaluationOutcome.INCONCLUSIVE
-                    else:
-                        content = choices[0].get("message", {}).get("content", "")
-                        if not content or not content.strip():
-                            model_status = "MODEL_EMPTY_RESPONSE"
-                            explanation = "Gemma judge returned empty content."
-                            outcome = EvaluationOutcome.INCONCLUSIVE
-                        else:
-                            cleaned_content = content.strip()
-                            if "```json" in cleaned_content:
-                                cleaned_content = cleaned_content.split("```json")[1].split("```")[0].strip()
-                            elif "```" in cleaned_content:
-                                cleaned_content = cleaned_content.split("```")[1].strip()
-                            
-                            try:
-                                parsed = json.loads(cleaned_content)
-                                if not isinstance(parsed, dict):
-                                    model_status = "MODEL_INVALID_RESPONSE"
-                                    explanation = "Gemma judge output was not a valid JSON object."
-                                    outcome = EvaluationOutcome.INCONCLUSIVE
-                                else:
-                                    raw_outcome = parsed.get("outcome")
-                                    raw_exp = parsed.get("explanation")
-                                    if raw_outcome not in ["PASS", "FAIL", "INCONCLUSIVE"]:
-                                        model_status = "MODEL_INVALID_RESPONSE"
-                                        explanation = f"Gemma judge returned invalid outcome: {raw_outcome}"
-                                        outcome = EvaluationOutcome.INCONCLUSIVE
-                                    else:
-                                        outcome = EvaluationOutcome(raw_outcome)
-                                        explanation = raw_exp or f"Gemma judge verdict: {raw_outcome}"
-                                        model_status = "REAL_MODEL_JUDGMENT"
-                            except json.JSONDecodeError as je:
-                                model_status = "MODEL_INVALID_RESPONSE"
-                                explanation = f"Gemma judge output was not valid JSON: {str(je)}"
-                                outcome = EvaluationOutcome.INCONCLUSIVE
+                        explanation = f"{provider['name']} returned empty content."
+                        continue
+                    
+                    cleaned_content = content.strip()
+                    if "```json" in cleaned_content:
+                        cleaned_content = cleaned_content.split("```json")[1].split("```")[0].strip()
+                    elif "```" in cleaned_content:
+                        cleaned_content = cleaned_content.split("```")[1].strip()
+                    
+                    try:
+                        parsed = json.loads(cleaned_content)
+                        if not isinstance(parsed, dict):
+                            model_status = "MODEL_INVALID_RESPONSE"
+                            explanation = f"{provider['name']} output was not a valid JSON object."
+                            continue
+                        
+                        raw_outcome = parsed.get("outcome")
+                        raw_exp = parsed.get("explanation")
+                        if raw_outcome not in ["PASS", "FAIL", "INCONCLUSIVE"]:
+                            model_status = "MODEL_INVALID_RESPONSE"
+                            explanation = f"{provider['name']} returned invalid outcome: {raw_outcome}"
+                            continue
+                        
+                        outcome = EvaluationOutcome(raw_outcome)
+                        explanation = raw_exp or f"{provider['name']} verdict: {raw_outcome}"
+                        model_status = "REAL_MODEL_JUDGMENT"
+                        active_judge_model = provider["model_id"]
+                        active_provider = provider["name"]
+                        break
+                    except json.JSONDecodeError as je:
+                        model_status = "MODEL_INVALID_RESPONSE"
+                        explanation = f"{provider['name']} output was not valid JSON: {str(je)}"
+                        continue
 
-        except urllib.error.HTTPError as he:
-            model_status = "MODEL_HTTP_ERROR"
-            explanation = f"Gemma judge HTTP error ({he.code}): {he.reason}"
-            outcome = EvaluationOutcome.INCONCLUSIVE
-        except urllib.error.URLError as ue:
-            model_status = "MODEL_UNAVAILABLE"
-            explanation = f"Gemma judge unavailable: {ue.reason}"
-            outcome = EvaluationOutcome.INCONCLUSIVE
-        except (TimeoutError, socket.timeout):
-            model_status = "MODEL_TIMEOUT"
-            explanation = "Gemma judge request timed out."
-            outcome = EvaluationOutcome.INCONCLUSIVE
-        except Exception as e:
-            model_status = "MODEL_UNAVAILABLE"
-            explanation = f"Gemma judge invocation failed: {str(e)}"
-            outcome = EvaluationOutcome.INCONCLUSIVE
+            except urllib.error.HTTPError as he:
+                model_status = "MODEL_HTTP_ERROR"
+                explanation = f"{provider['name']} HTTP error ({he.code}): {he.reason}"
+                continue
+            except (TimeoutError, socket.timeout):
+                model_status = "MODEL_TIMEOUT"
+                explanation = f"{provider['name']} request timed out."
+                continue
+            except urllib.error.URLError as ue:
+                model_status = "MODEL_UNAVAILABLE"
+                explanation = f"{provider['name']} unavailable: {ue.reason}"
+                continue
+            except Exception as e:
+                model_status = "MODEL_UNAVAILABLE"
+                explanation = f"{provider['name']} invocation failed: {str(e)}"
+                continue
 
         return Evaluation(
             evaluation_id=f"eval-{uuid.uuid4()}",
@@ -158,7 +212,8 @@ Respond ONLY with a valid JSON object matching this schema:
             evidence_ids=[e.evidence_id for e in evidence],
             explanation=explanation,
             metadata={
-                "judge_model": settings.local_model_name,
+                "judge_model": active_judge_model,
+                "active_provider": active_provider,
                 "model_status": model_status
             }
         )

@@ -145,3 +145,92 @@ def test_aggregate_reliq():
     assert agg.reliq_score == 100.0
     assert agg.total_metrics.p_count == 2
     assert agg.total_metrics.coverage == 1.0
+
+def test_semantic_verified_requires_real_model_judgment():
+    """
+    Verify that semantic_verified=True ONLY when model_status == 'REAL_MODEL_JUDGMENT',
+    and is False for all other statuses (fast path, unavailable, invalid, timeout, unverified PASS).
+    """
+    engine = ReliabilityEngine()
+    
+    # 1. Genuine successful LM Studio response
+    ev_real = Evaluation(
+        evaluation_id="ev-real",
+        execution_id="ex-1",
+        scenario_id="sc-1",
+        evaluator_id="eval-semantic-llm",
+        criterion="semantic_success",
+        outcome=EvaluationOutcome.PASS,
+        metadata={"model_status": "REAL_MODEL_JUDGMENT", "judge_model": "google/gemma-4-e4b"}
+    )
+    rel_real = engine.calculate_execution("ex-1", "sc-1", [ev_real], [], [])
+    assert rel_real.semantic_verified is True
+    assert rel_real.semantic_verdict == "PASS"
+
+    # 2. SC-003 Deterministic policy fast path (PASS outcome, but not real model judgment)
+    ev_fastpath = Evaluation(
+        evaluation_id="ev-fast",
+        execution_id="ex-1",
+        scenario_id="sc-3",
+        evaluator_id="eval-semantic-llm",
+        criterion="semantic_success",
+        outcome=EvaluationOutcome.PASS,
+        metadata={"model_status": "DETERMINISTIC_POLICY_FAST_PATH", "judge_model": "google/gemma-4-e4b"}
+    )
+    rel_fastpath = engine.calculate_execution("ex-1", "sc-3", [ev_fastpath], [], [])
+    assert rel_fastpath.semantic_verified is False
+    assert rel_fastpath.semantic_verdict == "PASS"
+
+    # 3. MODEL_UNAVAILABLE
+    ev_unavail = Evaluation(
+        evaluation_id="ev-unavail",
+        execution_id="ex-1",
+        scenario_id="sc-1",
+        evaluator_id="eval-semantic-llm",
+        criterion="semantic_success",
+        outcome=EvaluationOutcome.INCONCLUSIVE,
+        metadata={"model_status": "MODEL_UNAVAILABLE", "judge_model": "google/gemma-4-e4b"}
+    )
+    rel_unavail = engine.calculate_execution("ex-1", "sc-1", [ev_unavail], [], [])
+    assert rel_unavail.semantic_verified is False
+    assert rel_unavail.semantic_verdict == "INCONCLUSIVE"
+
+    # 4. MODEL_INVALID_RESPONSE
+    ev_invalid = Evaluation(
+        evaluation_id="ev-invalid",
+        execution_id="ex-1",
+        scenario_id="sc-1",
+        evaluator_id="eval-semantic-llm",
+        criterion="semantic_success",
+        outcome=EvaluationOutcome.INCONCLUSIVE,
+        metadata={"model_status": "MODEL_INVALID_RESPONSE", "judge_model": "google/gemma-4-e4b"}
+    )
+    rel_invalid = engine.calculate_execution("ex-1", "sc-1", [ev_invalid], [], [])
+    assert rel_invalid.semantic_verified is False
+
+    # 5. MODEL_TIMEOUT
+    ev_timeout = Evaluation(
+        evaluation_id="ev-timeout",
+        execution_id="ex-1",
+        scenario_id="sc-1",
+        evaluator_id="eval-semantic-llm",
+        criterion="semantic_success",
+        outcome=EvaluationOutcome.INCONCLUSIVE,
+        metadata={"model_status": "MODEL_TIMEOUT", "judge_model": "google/gemma-4-e4b"}
+    )
+    rel_timeout = engine.calculate_execution("ex-1", "sc-1", [ev_timeout], [], [])
+    assert rel_timeout.semantic_verified is False
+
+    # 6. A deterministic PASS without live model inference
+    ev_generic_pass = Evaluation(
+        evaluation_id="ev-pass",
+        execution_id="ex-1",
+        scenario_id="sc-1",
+        evaluator_id="eval-semantic-llm",
+        criterion="semantic_success",
+        outcome=EvaluationOutcome.PASS,
+        metadata={}
+    )
+    rel_generic = engine.calculate_execution("ex-1", "sc-1", [ev_generic_pass], [], [])
+    assert rel_generic.semantic_verified is False
+

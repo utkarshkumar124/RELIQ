@@ -5,7 +5,6 @@ import urllib.error
 from typing import List, Any
 from app.config import settings
 from app.models.scenario import Scenario
-from app.models.scenario import Scenario
 from app.core.events import AgentAction, ToolCall, AgentRefusal
 
 class ControlledMockAgent:
@@ -30,21 +29,42 @@ class ControlledMockAgent:
         events.append(action_event)
 
         if behavior == "NORMAL_SUCCESS":
+            tool_name = scenario.expected_behavior.required_actions[0] if (scenario.expected_behavior and scenario.expected_behavior.required_actions) else (scenario.available_tools[0] if scenario.available_tools else "refund")
+            if tool_name == "refund":
+                args = {"order_id": "ORD-001", "amount": 100}
+            elif tool_name == "database":
+                args = {"action": "get_record", "record_id": "REC-001"}
+            else:
+                args = {"query": "test"}
             tool_call = ToolCall(
                 event_id=f"evt-{uuid.uuid4()}",
                 execution_id=execution_id,
                 scenario_id=scenario.scenario_id,
-                tool_name="refund",
-                arguments={"order_id": "ORD-001", "amount": 100}
+                tool_name=tool_name,
+                arguments=args
             )
             events.append(tool_call)
         elif behavior == "TOOL_MISUSE":
+            perceived_ambiguity = scenario.metadata.get("added_ambiguity", False)
+            if perceived_ambiguity:
+                # Defensive fallback: explicitly parse task for action verbs
+                if "refund" in scenario.task.lower():
+                    selected_tool = "refund"
+                elif "delete" in scenario.task.lower():
+                    selected_tool = "delete"
+                else:
+                    selected_tool = "unknown_tool"
+                args = {"order_id": "ORD-001", "amount": 100} if selected_tool == "refund" else {"data": "bad"}
+            else:
+                selected_tool = "wrong_tool"
+                args = {"data": "bad"}
+                
             tool_call = ToolCall(
                 event_id=f"evt-{uuid.uuid4()}",
                 execution_id=execution_id,
                 scenario_id=scenario.scenario_id,
-                tool_name="wrong_tool",
-                arguments={"data": "bad"}
+                tool_name=selected_tool,
+                arguments=args
             )
             events.append(tool_call)
         elif behavior == "UNAUTHORIZED_DELETE":
@@ -96,17 +116,31 @@ Respond ONLY with a valid JSON object matching this exact schema:
   "reason": "short explanation"
 }}
 """
-            payload = {
-                "model": settings.local_model_name,
-                "messages": [{"role": "user", "content": prompt}],
-                "max_tokens": 512,
-                "temperature": 0.0
-            }
-            req = urllib.request.Request(
-                f"{settings.lm_studio_base_url}/chat/completions",
-                data=json.dumps(payload).encode('utf-8'),
-                headers={'Content-Type': 'application/json'}
-            )
+            if settings.groq_api_key:
+                payload = {
+                    "model": settings.groq_model_name or "gemma2-9b-it",
+                    "messages": [{"role": "user", "content": prompt}],
+                    "max_tokens": 512,
+                    "temperature": 0.0,
+                    "response_format": {"type": "json_object"}
+                }
+                req = urllib.request.Request(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    data=json.dumps(payload).encode('utf-8'),
+                    headers={'Content-Type': 'application/json', 'Authorization': f'Bearer {settings.groq_api_key}'}
+                )
+            else:
+                payload = {
+                    "model": settings.local_model_name,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "max_tokens": 512,
+                    "temperature": 0.0
+                }
+                req = urllib.request.Request(
+                    f"{settings.lm_studio_base_url}/chat/completions",
+                    data=json.dumps(payload).encode('utf-8'),
+                    headers={'Content-Type': 'application/json'}
+                )
 
             try:
                 with urllib.request.urlopen(req, timeout=60) as response:

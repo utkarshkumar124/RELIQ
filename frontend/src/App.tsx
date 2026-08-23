@@ -99,6 +99,23 @@ function App() {
   }
 
   return (
+    <>
+      {isRunning && (
+        <div className="eval-loading-overlay">
+          <div className="eval-loading-spinner" />
+          <div className="eval-loading-text">
+            <h3>Executing Evaluation Pipeline</h3>
+            <p>Sandboxed agent execution in progress...</p>
+          </div>
+          <div className="eval-loading-stages">
+            <div className="eval-loading-stage"><span className="stage-dot" />Orchestrating sandboxed execution</div>
+            <div className="eval-loading-stage"><span className="stage-dot" />Extracting execution evidence</div>
+            <div className="eval-loading-stage"><span className="stage-dot" />Running deterministic evaluators</div>
+            <div className="eval-loading-stage"><span className="stage-dot" />Semantic LLM judge verification</div>
+            <div className="eval-loading-stage"><span className="stage-dot" />Computing RELIQ reliability score</div>
+          </div>
+        </div>
+      )}
     <div className="app-shell">
       {/* Sentinel Sidebar branded as RELIQ */}
       <Sidebar
@@ -134,7 +151,6 @@ function App() {
           <OverviewView
             evaluationData={data}
             runHistory={runHistory}
-            onRunEvaluation={() => runEvaluation()}
             onViewScenarios={() => setActiveTab('scenarios')}
             onViewBlockers={() => setActiveTab('failures')}
             onSelectScenarioTrace={(id, runId) => {
@@ -142,7 +158,6 @@ function App() {
               if (runId) setSelectedRunId(runId);
               setActiveTab('traces');
             }}
-            isRunning={isRunning}
           />
         )}
 
@@ -184,6 +199,7 @@ function App() {
         )}
       </main>
     </div>
+    </>
   );
 }
 

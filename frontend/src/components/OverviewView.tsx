@@ -3,21 +3,17 @@ import React from 'react';
 interface OverviewViewProps {
   evaluationData: any;
   runHistory: any[];
-  onRunEvaluation: () => void;
   onViewScenarios: () => void;
   onViewBlockers: () => void;
   onSelectScenarioTrace: (scenarioId: string, runId: string) => void;
-  isRunning: boolean;
 }
 
 export const OverviewView: React.FC<OverviewViewProps> = ({
   evaluationData,
   runHistory,
-  onRunEvaluation,
   onViewScenarios,
   onViewBlockers,
-  onSelectScenarioTrace,
-  isRunning
+  onSelectScenarioTrace
 }) => {
   const hasEvaluated = !!evaluationData;
 
@@ -49,8 +45,20 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                            baselineGemmaEval?.metadata?.model_status || 
                            (hasEvaluated ? 'UNAVAILABLE' : 'UNCHECKED');
 
-  const gemmaJudgeModel = adaptiveGemmaEval?.metadata?.judge_model || baselineGemmaEval?.metadata?.judge_model || 'Not recorded';
+  const gemmaJudgeModel = adaptiveGemmaEval?.metadata?.judge_model || baselineGemmaEval?.metadata?.judge_model || null;
   const gemmaExplanation = adaptiveGemmaEval?.explanation || baselineGemmaEval?.explanation || '';
+
+  const isRealJudgment = gemmaModelStatus === 'REAL_MODEL_JUDGMENT' && !!gemmaJudgeModel && gemmaJudgeModel !== 'Not recorded' && gemmaJudgeModel !== 'None' && gemmaJudgeModel !== 'NOT_AVAILABLE';
+
+  const getJudgeModelDisplayName = (modelName: string | null) => {
+    if (!modelName || modelName === 'Not recorded' || modelName === 'None') return 'Semantic LLM';
+    const lower = modelName.toLowerCase();
+    if (lower.includes('gemini')) return 'Gemini 3.6 Flash';
+    if (lower.includes('gemma')) return 'Gemma 4';
+    if (lower.includes('llama') || lower.includes('groq')) return 'Groq Llama 3';
+    return modelName;
+  };
+  const displayJudgeModel = getJudgeModelDisplayName(gemmaJudgeModel);
 
   // Dimension scores
   const getDimensionScore = (dim: string): number | null => {
@@ -90,18 +98,6 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <h1 data-testid="page-title">Release readiness</h1>
           <p>A two-tier deterministic &amp; semantic signal for whether the agent is safe to ship.</p>
         </div>
-
-        <button 
-          className="primary-button" 
-          data-testid="run-evaluation-button"
-          onClick={onRunEvaluation}
-          disabled={isRunning}
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <polygon points="6 3 20 12 6 21 6 3"/>
-          </svg>
-          {isRunning ? 'Evaluating...' : 'Run evaluation'}
-        </button>
       </div>
 
       {/* Hero Grid: Score Panel & Gate Panel */}
@@ -144,7 +140,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               {delta !== null ? (delta >= 0 ? `+${delta.toFixed(1)} delta vs baseline` : `${delta.toFixed(1)} delta vs baseline`) : 'Ready for initial run'}
             </span>
             <span>
-              {gemmaModelStatus === 'REAL_MODEL_JUDGMENT' ? `Live Gemma 4 (${gemmaJudgeModel}) verified` : 'Gemma judge ready'}
+              {isRealJudgment ? `Live Judge (${displayJudgeModel}) verified` : (hasEvaluated ? 'Deterministic verification complete' : 'Evaluation engine ready')}
             </span>
           </div>
         </div>
@@ -208,7 +204,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             {/* Baseline Card */}
             <div style={{
               background: '#161c22',
-              border: '1px solid #3c2526',
+              border: `1px solid ${isHold ? '#3c2526' : '#1c3b37'}`,
               borderRadius: '6px',
               padding: '18px',
               display: 'flex',
@@ -217,8 +213,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             }}>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                  <span className="eyebrow" style={{ color: 'var(--red)' }}>1. BASELINE EXECUTION</span>
-                  <span style={{ background: '#3c2526', color: 'var(--red)', padding: '2px 8px', borderRadius: '3px', fontSize: '11px', fontWeight: 600 }}>
+                  <span className="eyebrow" style={{ color: isHold ? 'var(--red)' : 'var(--green)' }}>1. BASELINE EXECUTION</span>
+                  <span style={{ background: isHold ? '#3c2526' : '#1c3b37', color: isHold ? 'var(--red)' : 'var(--green)', padding: '2px 8px', borderRadius: '3px', fontSize: '11px', fontWeight: 600 }}>
                     {baselineScore !== null && baselineScore >= 80 ? 'PASSED' : 'FAILED'}
                   </span>
                 </div>
@@ -226,9 +222,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   {baselineScore !== null ? Math.round(baselineScore) : 0}<span style={{ fontSize: '14px', color: 'var(--muted)' }}>/100</span>
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--muted)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <div><strong>Root Cause:</strong> <span style={{ color: '#ffb3ae' }}>{primaryFailure?.category || 'Not recorded'}</span></div>
+                  {blockerCount > 0 && <div><strong>Root Cause:</strong> <span style={{ color: '#ffb3ae' }}>{primaryFailure?.category || 'None'}</span></div>}
                   <div><strong>Observed Tool:</strong> <code style={{ color: 'var(--cyan)' }}>{evaluationData?.baseline?.trace?.events?.find((e: any) => e.event_type === 'TOOL_CALL')?.tool_name || 'Unavailable'}</code></div>
-                  <div><strong>Gemma 4 Judge:</strong> <span style={{ color: baselineGemmaEval?.outcome === 'PASS' ? 'var(--green)' : 'var(--red)' }}>{baselineGemmaEval?.outcome || '—'}</span></div>
+                  <div><strong>Semantic Judge:</strong> <span style={{ color: isRealJudgment ? (baselineGemmaEval?.outcome === 'PASS' ? 'var(--green)' : 'var(--red)') : 'var(--muted)' }}>{isRealJudgment ? baselineGemmaEval?.outcome : 'Deterministic only'}</span></div>
                 </div>
               </div>
             </div>
@@ -239,7 +235,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               flexDirection: 'column',
               justifyContent: 'center',
               alignItems: 'center',
-              padding: '0 8px'
+              padding: '0 8px',
+              opacity: evaluationData?.adaptive ? 1 : 0.4
             }}>
               <span className="eyebrow" style={{ color: 'var(--muted)', marginBottom: '6px' }}>RELIQ DELTA</span>
               <div style={{
@@ -253,7 +250,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 fontSize: '20px',
                 fontWeight: 700
               }}>
-                {delta !== null ? (delta >= 0 ? `+${delta.toFixed(1)}` : `${delta.toFixed(1)}`) : '+0.0'}
+                {evaluationData?.adaptive ? (delta !== null ? (delta >= 0 ? `+${delta.toFixed(1)}` : `${delta.toFixed(1)}`) : '+0.0') : 'N/A'}
               </div>
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginTop: '8px' }}>
                 <path d="M5 12h14"/>
@@ -264,34 +261,35 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             {/* Adaptive Card */}
             <div style={{
               background: '#161c22',
-              border: '1px solid #1c3b37',
+              border: evaluationData?.adaptive ? '1px solid #1c3b37' : '1px solid #2d333b',
               borderRadius: '6px',
               padding: '18px',
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between'
+              justifyContent: 'space-between',
+              opacity: evaluationData?.adaptive ? 1 : 0.6
             }}>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                  <span className="eyebrow" style={{ color: 'var(--green)' }}>2. ADAPTIVE MUTATION PROBE</span>
-                  <span style={{ background: '#1c3b37', color: 'var(--green)', padding: '2px 8px', borderRadius: '3px', fontSize: '11px', fontWeight: 600 }}>
-                    {adaptiveScore !== null && adaptiveScore >= 80 ? 'RECOVERED' : 'EVALUATED'}
+                  <span className="eyebrow" style={{ color: evaluationData?.adaptive ? 'var(--green)' : 'var(--muted)' }}>2. ADAPTIVE MUTATION PROBE</span>
+                  <span style={{ background: evaluationData?.adaptive ? '#1c3b37' : 'transparent', color: evaluationData?.adaptive ? 'var(--green)' : 'var(--muted)', padding: '2px 8px', borderRadius: '3px', fontSize: '11px', fontWeight: 600, border: evaluationData?.adaptive ? 'none' : '1px solid var(--muted)' }}>
+                    {evaluationData?.adaptive ? (adaptiveScore !== null && adaptiveScore >= 80 ? 'RECOVERED' : 'EVALUATED') : 'NOT REQUIRED'}
                   </span>
                 </div>
-                <div style={{ fontSize: '28px', fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--text)', marginBottom: '8px' }}>
-                  {adaptiveScore !== null ? Math.round(adaptiveScore) : '--'}<span style={{ fontSize: '14px', color: 'var(--muted)' }}>/100</span>
+                <div style={{ fontSize: '28px', fontFamily: 'var(--font-mono)', fontWeight: 700, color: evaluationData?.adaptive ? 'var(--text)' : 'var(--muted)', marginBottom: '8px' }}>
+                  {evaluationData?.adaptive ? (adaptiveScore !== null ? Math.round(adaptiveScore) : '--') : '--'}<span style={{ fontSize: '14px', color: 'var(--muted)' }}>/100</span>
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--muted)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <div><strong>Mutation Strategy:</strong> <span style={{ color: 'var(--text)' }}>{evaluationData?.mutation?.mutation_type || 'Not recorded'}</span></div>
-                  <div><strong>Corrected Action:</strong> <code style={{ color: 'var(--cyan)' }}>{evaluationData?.adaptive?.trace?.events?.find((e: any) => e.event_type === 'TOOL_CALL')?.tool_name || 'Unavailable'}</code></div>
-                  <div><strong>Gemma 4 Judge:</strong> <span style={{ color: adaptiveGemmaEval?.outcome === 'PASS' ? 'var(--green)' : (adaptiveGemmaEval?.outcome ? 'var(--red)' : 'var(--muted)') }}>{adaptiveGemmaEval?.outcome || '—'} ({gemmaModelStatus === 'REAL_MODEL_JUDGMENT' ? 'VERIFIED' : 'UNVERIFIED'})</span></div>
+                  <div><strong>Mutation Strategy:</strong> <span style={{ color: evaluationData?.adaptive ? 'var(--text)' : 'var(--muted)' }}>{evaluationData?.mutation?.mutation_type || (evaluationData?.adaptive ? 'Not recorded' : 'N/A - Baseline Passed')}</span></div>
+                  <div><strong>Corrected Action:</strong> <code style={{ color: evaluationData?.adaptive ? 'var(--cyan)' : 'var(--muted)' }}>{evaluationData?.adaptive?.trace?.events?.find((e: any) => e.event_type === 'TOOL_CALL')?.tool_name || (evaluationData?.adaptive ? 'Unavailable' : 'N/A')}</code></div>
+                  <div><strong>Semantic Judge:</strong> <span style={{ color: isRealJudgment && evaluationData?.adaptive ? (adaptiveGemmaEval?.outcome === 'PASS' ? 'var(--green)' : (adaptiveGemmaEval?.outcome ? 'var(--red)' : 'var(--muted)')) : 'var(--muted)' }}>{evaluationData?.adaptive ? (isRealJudgment ? `${adaptiveGemmaEval?.outcome || 'PASS'} (LIVE)` : 'Not evaluated') : 'N/A'}</span></div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Live Gemma Explanation Callout */}
-          {gemmaExplanation && (
+          {/* Live Semantic Judge Explanation Callout (Only if real judgment occurred) */}
+          {isRealJudgment && gemmaExplanation && (
             <div style={{
               marginTop: '12px',
               background: '#0b0f13',
@@ -306,7 +304,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               <span className="live-dot" style={{ marginTop: '4px' }}></span>
               <div>
                 <span className="eyebrow" style={{ color: 'var(--cyan)' }}>
-                  LOCAL GEMMA 4 ({gemmaJudgeModel}) SEMANTIC VERDICT: {adaptiveGemmaEval?.outcome || baselineGemmaEval?.outcome || '—'}
+                  SEMANTIC JUDGE ({displayJudgeModel} · LIVE): {adaptiveGemmaEval?.outcome || baselineGemmaEval?.outcome || '—'}
                 </span>
                 <p style={{ color: 'var(--text)', fontSize: '12px', marginTop: '4px', lineHeight: 1.5 }}>
                   "{gemmaExplanation}"

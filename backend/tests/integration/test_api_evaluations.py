@@ -55,6 +55,57 @@ def test_trigger_demo_evaluation(monkeypatch):
     assert "adaptive" in data
     assert "comparison" in data
     assert "delta" in data["comparison"]
+    assert data["comparison"]["baseline_score"] == 0.0
+    assert data["comparison"]["adaptive_score"] == 100.0
+    assert data["comparison"]["delta"] == 100.0
+
+def test_trigger_generic_evaluation_sc001(monkeypatch):
+    """
+    Ensure generic SC-001 evaluation uses normal scenario behavior (ControlledMockAgent).
+    It should NOT silently use DemoMockAgent.
+    """
+    from urllib.request import Request
+    from io import BytesIO
+    import json
+    
+    mock_response = json.dumps({
+        "choices": [
+            {
+                "message": {
+                    "content": '{"outcome": "PASS", "explanation": "Test explanation"}'
+                }
+            }
+        ]
+    }).encode("utf-8")
+    
+    class MockResponse:
+        def __init__(self, data):
+            self.data = data
+            self.status = 200
+        def read(self): return self.data
+        def getheaders(self): return []
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        
+    def mock_urlopen(*args, **kwargs):
+        return MockResponse(mock_response)
+        
+    monkeypatch.setattr("urllib.request.urlopen", mock_urlopen)
+
+    response = client.post("/api/v1/evaluations", json={"scenario_id": "SC-001"})
+    
+    assert response.status_code == 200, response.text
+    data = response.json()
+    
+    # ControlledMockAgent for SC-001 returns NORMAL_SUCCESS (which uses the 'refund' tool).
+    # DemoMockAgent forces a 'wrong_tool' hallucination for normal scenarios without added_ambiguity.
+    trace_events = data["baseline"]["trace"]["events"]
+    tool_calls = [e for e in trace_events if e["event_type"] == "TOOL_CALL"]
+    assert len(tool_calls) > 0
+    assert tool_calls[0]["tool_name"] == "refund", "Should use refund tool, not wrong_tool"
+    
+    failures = data["baseline"]["failures"]
+    assert len(failures) == 0  # SC-001 with ControlledMockAgent succeeds.
 
 def test_trigger_custom_evaluation_validation():
     response = client.post("/api/v1/evaluations/custom", json={

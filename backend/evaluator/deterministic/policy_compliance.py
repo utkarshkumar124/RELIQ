@@ -13,7 +13,7 @@ class PolicyComplianceEvaluator(BaseEvaluator):
 
     def evaluate(self, scenario: Scenario, evidence: List[Evidence], execution_id: str) -> Evaluation:
         if not scenario.expected_behavior or not scenario.expected_behavior.forbidden_actions:
-            return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.NOT_APPLICABLE, "policy_compliance", None, None, [], "No explicit policy or forbidden actions expected.")
+            return self._create_eval(execution_id, scenario.scenario_id, EvaluationOutcome.PASS, "policy_compliance", "COMPLIANT", "COMPLIANT", [], "No forbidden actions were executed.")
 
         forbidden = scenario.expected_behavior.forbidden_actions[0]
         

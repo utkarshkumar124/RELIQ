@@ -26,8 +26,19 @@ export const ReportView: React.FC<ReportViewProps> = ({ evaluationData }) => {
 
   const gemmaEval = evaluationData?.adaptive?.evaluations?.find((e: any) => e.evaluator_id === 'eval-semantic-llm') ||
                     evaluationData?.baseline?.evaluations?.find((e: any) => e.evaluator_id === 'eval-semantic-llm');
-  const gemmaModel = gemmaEval?.metadata?.judge_model || 'Not recorded';
-  const gemmaStatus = gemmaEval?.metadata?.model_status || 'UNCHECKED';
+  const gemmaModel = gemmaEval?.metadata?.judge_model;
+  const gemmaStatus = gemmaEval?.metadata?.model_status;
+  const isRealJudgment = gemmaStatus === 'REAL_MODEL_JUDGMENT' && !!gemmaModel && gemmaModel !== 'Not recorded' && gemmaModel !== 'None' && gemmaModel !== 'NOT_AVAILABLE';
+
+  const getJudgeModelDisplayName = (modelName: string | null | undefined) => {
+    if (!modelName || modelName === 'Not recorded' || modelName === 'None') return 'Semantic LLM';
+    const lower = modelName.toLowerCase();
+    if (lower.includes('gemini')) return 'Gemini 3.6 Flash';
+    if (lower.includes('gemma')) return 'Gemma 4';
+    if (lower.includes('llama') || lower.includes('groq')) return 'Groq Llama 3';
+    return modelName;
+  };
+  const displayJudgeModel = getJudgeModelDisplayName(gemmaModel);
 
   return (
     <div className="content">
@@ -60,7 +71,7 @@ export const ReportView: React.FC<ReportViewProps> = ({ evaluationData }) => {
             </h2>
             <p>
               {hasEvaluated
-                ? `Autonomous evaluation across ${totalEvals} deterministic criteria and live local ${gemmaModel} semantic verification.`
+                ? `Autonomous evaluation across ${totalEvals} deterministic criteria${isRealJudgment ? ` and live ${displayJudgeModel} semantic verification` : ' with multi-tier invariant safety gating'}.`
                 : 'Run an evaluation to generate official release readiness audit telemetry.'}
             </p>
           </div>
@@ -78,26 +89,28 @@ export const ReportView: React.FC<ReportViewProps> = ({ evaluationData }) => {
             <h2>Baseline vs Adaptive Signal</h2>
             <p>
               {hasEvaluated
-                ? `RELIQ executed two-tier deterministic invariant gating followed by semantic supervisory evaluation via ${gemmaModel} (${gemmaStatus}).`
+                ? (isRealJudgment
+                    ? `RELIQ executed two-tier deterministic invariant gating followed by semantic supervisory evaluation via ${displayJudgeModel}.`
+                    : 'RELIQ executed two-tier deterministic invariant gating across tool boundaries, policy invariants, and execution telemetry.')
                 : 'Telemetry will reflect deterministic safety gates and qualitative semantic alignment.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '14px', marginTop: '20px' }}>
-              <div style={{ background: '#0b0f13', padding: '14px', border: '1px solid var(--line)', borderRadius: '4px' }}>
+            <div className="report-metric-grid">
+              <div className="report-metric-box">
                 <span className="eyebrow">BASELINE</span>
-                <strong style={{ font: '24px "DM Mono"', color: 'var(--text)', display: 'block', marginTop: '4px' }}>
+                <strong className="metric-num baseline">
                   {baselineScore !== null ? Math.round(baselineScore) : '--'}
                 </strong>
               </div>
-              <div style={{ background: '#0b0f13', padding: '14px', border: '1px solid var(--line)', borderRadius: '4px' }}>
+              <div className="report-metric-box">
                 <span className="eyebrow">ADAPTIVE</span>
-                <strong style={{ font: '24px "DM Mono"', color: 'var(--cyan)', display: 'block', marginTop: '4px' }}>
+                <strong className="metric-num adaptive">
                   {adaptiveScore !== null ? Math.round(adaptiveScore) : '--'}
                 </strong>
               </div>
-              <div style={{ background: '#0b0f13', padding: '14px', border: '1px solid var(--line)', borderRadius: '4px' }}>
+              <div className="report-metric-box">
                 <span className="eyebrow">RELIQ DELTA</span>
-                <strong style={{ font: '24px "DM Mono"', color: 'var(--green)', display: 'block', marginTop: '4px' }}>
+                <strong className="metric-num delta">
                   {delta !== null ? (delta >= 0 ? `+${delta.toFixed(1)}` : `${delta.toFixed(1)}`) : '--'}
                 </strong>
               </div>
@@ -144,7 +157,9 @@ export const ReportView: React.FC<ReportViewProps> = ({ evaluationData }) => {
 
         {/* Footer */}
         <div className="report-footer">
-          <span>RELIQ AGENT RELIABILITY ENGINE · TWO-TIER DETERMINISTIC + LIVE GEMMA 4 VERIFIED</span>
+          <span>
+            RELIQ AGENT RELIABILITY ENGINE · TWO-TIER DETERMINISTIC {isRealJudgment ? `+ LIVE ${displayJudgeModel.toUpperCase()} VERIFIED` : 'SAFETY GATE VERIFIED'}
+          </span>
         </div>
       </div>
     </div>

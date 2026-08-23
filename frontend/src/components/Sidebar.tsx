@@ -7,18 +7,25 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, failureCount }) => {
-  const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const userMenuRef = useRef<HTMLDivElement>(null);
+  const [workspaceMenuOpen, setWorkspaceMenuOpen] = useState(false);
+  const [activeWorkspace, setActiveWorkspace] = useState('Acme Support · Production Gate');
+  const workspaceMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
-        setUserMenuOpen(false);
+      if (workspaceMenuRef.current && !workspaceMenuRef.current.contains(event.target as Node)) {
+        setWorkspaceMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  const workspaces = [
+    'Acme Support · Production Gate',
+    'Checkout Service · Staging Sandbox',
+    'Billing Operations · Testbed'
+  ];
 
   return (
     <aside className="sidebar">
@@ -34,12 +41,52 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, failu
       </div>
 
       {/* Workspace Switcher */}
-      <div className="workspace-switch" data-testid="workspace-switch">
-        <span className="live-dot"></span>
-        <span>Acme Support · Production Gate</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m6 9 6 6 6-6"/>
-        </svg>
+      <div className="workspace-container" ref={workspaceMenuRef}>
+        <button 
+          className={`workspace-switch ${workspaceMenuOpen ? 'active' : ''}`}
+          data-testid="workspace-switch"
+          onClick={() => setWorkspaceMenuOpen(!workspaceMenuOpen)}
+          type="button"
+        >
+          <span className="live-dot"></span>
+          <span className="workspace-name">{activeWorkspace}</span>
+          <svg 
+            className={`dropdown-icon ${workspaceMenuOpen ? 'open' : ''}`}
+            xmlns="http://www.w3.org/2000/svg" 
+            width="13" height="13" 
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+          >
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+
+        {workspaceMenuOpen && (
+          <div className="workspace-dropdown">
+            <div className="dropdown-label">WORKSPACES</div>
+            {workspaces.map((ws) => (
+              <button
+                key={ws}
+                className={`dropdown-item ${activeWorkspace === ws ? 'selected' : ''}`}
+                onClick={() => {
+                  setActiveWorkspace(ws);
+                  setWorkspaceMenuOpen(false);
+                }}
+              >
+                <span className="live-dot"></span>
+                <span>{ws}</span>
+                {activeWorkspace === ws && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 'auto' }}>
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                )}
+              </button>
+            ))}
+            <div className="dropdown-divider"></div>
+            <button className="dropdown-item" onClick={() => setWorkspaceMenuOpen(false)} style={{ color: 'var(--cyan)' }}>
+              + Create new workspace
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Navigation */}
@@ -110,67 +157,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, failu
         </button>
       </nav>
 
-      {/* Sidebar Footer */}
-      <div className="side-bottom">
-        <div className="agent-mini">
-          <div className="bot-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 8V4H8"/>
-              <rect width="16" height="12" x="4" y="8" rx="2"/>
-              <path d="M2 14h2"/>
-              <path d="M20 14h2"/>
-              <path d="M15 13v2"/>
-              <path d="M9 13v2"/>
-            </svg>
-          </div>
-          <div>
-            <small>ACTIVE AGENT</small>
-            <strong>Refund Concierge</strong>
-            <span>v1.4.2 · production</span>
-          </div>
-        </div>
-
-        <button className="side-link" data-testid="settings-button">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M14 17H5"/>
-            <path d="M19 7h-9"/>
-            <circle cx="17" cy="17" r="3"/>
-            <circle cx="7" cy="7" r="3"/>
-          </svg>
-          Workspace settings
-        </button>
-
-        <div className="user-section" ref={userMenuRef}>
-          <button 
-            className={`user ${userMenuOpen ? 'active' : ''}`}
-            onClick={() => setUserMenuOpen(!userMenuOpen)}
-          >
-            <div className="avatar">JD</div>
-            <div className="user-details">
-              <strong>Jordan Davis</strong>
-              <span>Evaluation Judge</span>
-            </div>
-            <svg 
-              className={`dropdown-icon ${userMenuOpen ? 'open' : ''}`}
-              xmlns="http://www.w3.org/2000/svg" 
-              width="14" height="14" 
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-            >
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
-          </button>
-          
-          {userMenuOpen && (
-            <div className="user-dropdown">
-              <button className="dropdown-item">Profile & Preferences</button>
-              <button className="dropdown-item">Team Members</button>
-              <button className="dropdown-item">API Keys</button>
-              <div className="dropdown-divider"></div>
-              <button className="dropdown-item danger">Sign Out</button>
-            </div>
-          )}
-        </div>
-      </div>
     </aside>
   );
 };

@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     openai_api_key: Optional[str] = None
     anthropic_api_key: Optional[str] = None
     gemini_api_key: Optional[str] = None
+    gemini_model_name: str = "gemini-3.6-flash"
+    groq_api_key: Optional[str] = None
+    groq_model_name: str = "gemma2-9b-it"
     default_evaluator_model: str = "gpt-4o-mini"
     
     lm_studio_base_url: str = "http://127.0.0.1:1234/v1"

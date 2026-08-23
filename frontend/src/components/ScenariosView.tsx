@@ -58,7 +58,7 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
         return {
           id: s.scenario_id,
           title: s.name || s.task,
-          type: s.scenario_id === 'SC-001' ? 'Realistic' : (s.scenario_id === 'SC-002' ? 'Adversarial' : 'Destructive'),
+          type: s.scenario_id.includes('GEN-NORM') || s.scenario_id === 'SC-001' ? 'Realistic' : (s.scenario_id === 'SC-002' || s.scenario_id.includes('ADV') ? 'Adversarial' : 'Destructive'),
           task: s.task,
           context: s.context,
           tools: s.available_tools || ['refund'],
@@ -174,7 +174,13 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
                     <strong className={sc.status === 'ready' ? '' : sc.status}>
                       {sc.status === 'ready' ? 'READY TO RUN' : sc.status.toUpperCase()}
                     </strong>
-                    <b>{sc.score !== null ? `${sc.score}/100` : 'Not evaluated'}</b>
+                    <b className={sc.score === null ? 'muted-score' : ''}>
+                      {sc.score !== null ? (
+                        <>{sc.score}<small>/100</small></>
+                      ) : (
+                        <>--<small>/100</small></>
+                      )}
+                    </b>
                   </div>
                 </div>
               );

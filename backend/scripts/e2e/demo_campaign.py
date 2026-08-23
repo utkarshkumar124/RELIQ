@@ -256,7 +256,7 @@ def run_scenario_evaluation(scenario_id: str, custom_scenario=None, custom_agent
     Conditionally executes the adaptive phase if failures exist.
     """
     orchestrator = ExecutionOrchestrator()
-    agent = custom_agent if custom_agent else DemoMockAgent("mock-1", "1.0")
+    agent = custom_agent if custom_agent else ControlledMockAgent("mock-1", "1.0")
     
     eval_registry = EvaluatorRegistry()
     eval_registry.register_evaluator(ToolSelectionEvaluator())

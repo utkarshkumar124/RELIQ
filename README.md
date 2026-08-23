@@ -89,9 +89,9 @@ npm run dev
 ## Limitations & Honest Gaps
 
 We value transparency about the current scope of this prototype:
-- **Semantic Evaluator is Experimental**: We have explored using a local LLM (like Gemma 4 via LM Studio) as a Semantic Judge for evaluating subjective scenario outcomes. While it degrades gracefully when unavailable, it is currently disabled from the live demo path to ensure fast, deterministic, and offline-resilient execution during judging.
-- **In-Memory Storage**: State, trace history, and evaluations currently reside entirely in-memory or are passed directly via the frontend. Persistent storage (PostgreSQL) is documented in architecture but not strictly enforced in the immediate execution flow.
-- **Library Size**: While we have built procedural generators that create adversarial and standard permutations on the fly, our strictly manually *seeded* library contains only 3 core scenarios, which is not yet a comprehensive large-scale test suite.
+- **Semantic Evaluator**: Uses a cascading provider architecture (Groq Cloud → Google Gemini → Local LM Studio) for live LLM-as-Judge semantic evaluation. Degrades gracefully to deterministic-only scoring if all providers are unavailable.
+- **In-Memory Storage**: State, trace history, and evaluations reside in-memory and are passed directly via the frontend. Persistent storage (PostgreSQL) is documented in architecture but not enforced in the immediate execution flow.
+- **Library Size**: Our seeded library contains 3 core scenarios plus procedural generators that create normal and adversarial permutations on the fly. Custom scenarios can be created interactively via the UI.
 
 ## Documentation
 
