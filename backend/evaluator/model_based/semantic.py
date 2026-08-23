@@ -64,8 +64,21 @@ Respond ONLY with a valid JSON object matching this schema:
   "explanation": "<concise explanation of the decision>"
 }}
 """
-        # Candidate providers in fallback order (cloud-first for reliability)
-        providers = []
+        # Candidate providers in fallback order (Local -> Groq -> Gemini)
+        providers = [
+            {
+                "name": "Local Gemma 4",
+                "model_id": settings.local_model_name,
+                "url": f"{settings.lm_studio_base_url}/chat/completions",
+                "headers": {"Content-Type": "application/json"},
+                "payload": {
+                    "model": settings.local_model_name,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "max_tokens": 512,
+                    "temperature": 0.0
+                }
+            }
+        ]
 
         if settings.groq_api_key and settings.groq_api_key.strip():
             providers.append({
@@ -99,20 +112,6 @@ Respond ONLY with a valid JSON object matching this schema:
                     }
                 }
             })
-
-        # Local LM Studio as final fallback
-        providers.append({
-            "name": "Local Gemma 4",
-            "model_id": settings.local_model_name,
-            "url": f"{settings.lm_studio_base_url}/chat/completions",
-            "headers": {"Content-Type": "application/json"},
-            "payload": {
-                "model": settings.local_model_name,
-                "messages": [{"role": "user", "content": prompt}],
-                "max_tokens": 512,
-                "temperature": 0.0
-            }
-        })
 
         outcome = EvaluationOutcome.INCONCLUSIVE
         explanation = "Unable to complete semantic evaluation across all configured providers."

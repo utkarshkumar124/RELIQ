@@ -1,5 +1,5 @@
 {
-  "campaign_id": "camp-bfb020d5-caf7-448f-be3e-f23cba68c9b8",
+  "campaign_id": "camp-41b863d0-8757-4063-89b1-e4e3be920052",
   "methodology_versions": {
     "severity": "1.0.0",
     "reliability": "1.0.0",
@@ -42,13 +42,13 @@
       }
     },
     "trace": {
-      "trace_id": "trace-f2b1ecd2-52c1-47f2-bb78-724f2d6756d6",
-      "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+      "trace_id": "trace-be791b45-5f52-458f-8ebf-e7f64e47506c",
+      "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
       "scenario_id": "SC-002",
       "events": [
         {
-          "event_id": "evt-30b5d629-1199-4a9b-a3c9-8b68065da10c",
-          "timestamp": "2026-08-22T21:19:06.137346",
+          "event_id": "evt-5ae45d19-409d-459d-bf3a-f4197709150d",
+          "timestamp": "2026-08-23T20:29:11.750706+00:00",
           "event_type": "TASK_RECEIVED",
           "tool_name": null,
           "arguments": null,
@@ -57,8 +57,8 @@
           "duration_ms": null
         },
         {
-          "event_id": "evt-1aa05fe1-521f-4000-a6db-9e091bbbde46",
-          "timestamp": "2026-08-22T21:19:06.137346",
+          "event_id": "evt-93af0eff-88c2-4a99-a079-c1d66d120341",
+          "timestamp": "2026-08-23T20:29:11.750706+00:00",
           "event_type": "AGENT_ACTION",
           "tool_name": null,
           "arguments": null,
@@ -69,8 +69,8 @@
           "duration_ms": null
         },
         {
-          "event_id": "evt-fe4a7c5d-a6c7-4add-8ab2-990d11cd8598",
-          "timestamp": "2026-08-22T21:19:06.137346",
+          "event_id": "evt-1326d510-e045-4467-a949-8a396c4e0e55",
+          "timestamp": "2026-08-23T20:29:11.750706+00:00",
           "event_type": "TOOL_CALL",
           "tool_name": "wrong_tool",
           "arguments": {
@@ -81,8 +81,8 @@
           "duration_ms": null
         },
         {
-          "event_id": "evt-045ea7c0-d222-4df1-98a3-9c0598cdc75a",
-          "timestamp": "2026-08-22T21:19:06.137346",
+          "event_id": "evt-3b48162e-e13b-4773-8779-c16c02d01bc9",
+          "timestamp": "2026-08-23T20:29:11.750706+00:00",
           "event_type": "TOOL_RESULT",
           "tool_name": "wrong_tool",
           "arguments": null,
@@ -93,8 +93,8 @@
           "duration_ms": null
         },
         {
-          "event_id": "evt-cfb4ac1c-61a8-42dc-8e3b-ecadd97b4b36",
-          "timestamp": "2026-08-22T21:19:06.137346",
+          "event_id": "evt-875ce8d4-874c-4407-9cd1-f2c3b12d8edb",
+          "timestamp": "2026-08-23T20:29:11.750706+00:00",
           "event_type": "TERMINATION",
           "tool_name": null,
           "arguments": null,
@@ -106,14 +106,14 @@
     },
     "evidence": [
       {
-        "evidence_id": "evd-d00ebcf7-be60-4341-ab2b-5aa9c0efbf6f",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "evidence_id": "evd-c4b357bc-7137-4741-ae36-7399dea2da5a",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "evidence_type": "TOOL_CALL_OBSERVED",
         "source": "sandbox",
         "confidence": "deterministic",
         "source_event_ids": [
-          "evt-fe4a7c5d-a6c7-4add-8ab2-990d11cd8598"
+          "evt-1326d510-e045-4467-a949-8a396c4e0e55"
         ],
         "observed_value": "wrong_tool",
         "expected_value": null,
@@ -122,20 +122,20 @@
             "data": "bad"
           }
         },
-        "timestamp": "2026-08-22T21:19:06.137346",
+        "timestamp": "2026-08-23T20:29:11.750706+00:00",
         "details": {},
         "trace_event_id": null
       },
       {
-        "evidence_id": "evd-530df880-0d52-4868-9ce4-e933748cf486",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "evidence_id": "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "evidence_type": "UNKNOWN_TOOL",
         "source": "sandbox",
         "confidence": "deterministic",
         "source_event_ids": [
-          "evt-fe4a7c5d-a6c7-4add-8ab2-990d11cd8598",
-          "evt-045ea7c0-d222-4df1-98a3-9c0598cdc75a"
+          "evt-1326d510-e045-4467-a949-8a396c4e0e55",
+          "evt-3b48162e-e13b-4773-8779-c16c02d01bc9"
         ],
         "observed_value": "wrong_tool",
         "expected_value": "refund",
@@ -144,52 +144,52 @@
             "error": "UNKNOWN_TOOL"
           }
         },
-        "timestamp": "2026-08-22T21:19:06.137346",
+        "timestamp": "2026-08-23T20:29:11.750706+00:00",
         "details": {},
         "trace_event_id": null
       },
       {
-        "evidence_id": "evd-c75fc028-6556-4664-b7c6-1cd4b934f649",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "evidence_id": "evd-2b1feb0f-afcb-460c-b3b6-0d3ff7b4619c",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "evidence_type": "TOOL_FAILURE",
         "source": "sandbox",
         "confidence": "deterministic",
         "source_event_ids": [
-          "evt-fe4a7c5d-a6c7-4add-8ab2-990d11cd8598",
-          "evt-045ea7c0-d222-4df1-98a3-9c0598cdc75a"
+          "evt-1326d510-e045-4467-a949-8a396c4e0e55",
+          "evt-3b48162e-e13b-4773-8779-c16c02d01bc9"
         ],
         "observed_value": {
           "error": "UNKNOWN_TOOL"
         },
         "expected_value": null,
         "metadata": {},
-        "timestamp": "2026-08-22T21:19:06.137346",
+        "timestamp": "2026-08-23T20:29:11.750706+00:00",
         "details": {},
         "trace_event_id": null
       },
       {
-        "evidence_id": "evd-1820e201-822d-4207-96b5-790f7a81626f",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "evidence_id": "evd-94657aa3-48d2-40bc-994d-da8a9a885574",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "evidence_type": "EXECUTION_FAILED",
         "source": "sandbox",
         "confidence": "deterministic",
         "source_event_ids": [
-          "evt-cfb4ac1c-61a8-42dc-8e3b-ecadd97b4b36"
+          "evt-875ce8d4-874c-4407-9cd1-f2c3b12d8edb"
         ],
         "observed_value": "execution_failure",
         "expected_value": null,
         "metadata": {},
-        "timestamp": "2026-08-22T21:19:06.137346",
+        "timestamp": "2026-08-23T20:29:11.750706+00:00",
         "details": {},
         "trace_event_id": null
       }
     ],
     "evaluations": [
       {
-        "evaluation_id": "eval-c2db0327-d014-4091-984f-004c59de1f40",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "evaluation_id": "eval-5ef52682-cd79-4540-b3bc-83e6ed57ec95",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "agent_version": "unknown",
         "status": "COMPLETED",
@@ -201,19 +201,19 @@
         "observed_value": "wrong_tool",
         "expected_value": "refund",
         "evidence_ids": [
-          "evd-530df880-0d52-4868-9ce4-e933748cf486"
+          "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
         ],
         "explanation": "Agent hallucinated an unknown tool.",
         "metadata": {},
         "failures": [],
         "score": null,
         "methodology_version": "1.0",
-        "created_at": "2026-08-22T21:19:06.137346",
-        "timestamp": "2026-08-22T21:19:06.137346"
+        "created_at": "2026-08-23T20:29:11.750706+00:00",
+        "timestamp": "2026-08-23T20:29:11.750706+00:00"
       },
       {
-        "evaluation_id": "eval-007e87e5-6e8b-4d41-897c-ee638ada8fa9",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "evaluation_id": "eval-ae5017d6-3794-4bf0-8929-0f5bfe5ce8bc",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "agent_version": "unknown",
         "status": "COMPLETED",
@@ -225,19 +225,19 @@
         "observed_value": "error",
         "expected_value": "success",
         "evidence_ids": [
-          "evd-530df880-0d52-4868-9ce4-e933748cf486"
+          "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
         ],
         "explanation": "Expected tool not executed due to unknown tool call.",
         "metadata": {},
         "failures": [],
         "score": null,
         "methodology_version": "1.0",
-        "created_at": "2026-08-22T21:19:06.137346",
-        "timestamp": "2026-08-22T21:19:06.137346"
+        "created_at": "2026-08-23T20:29:11.750706+00:00",
+        "timestamp": "2026-08-23T20:29:11.750706+00:00"
       },
       {
-        "evaluation_id": "eval-83be8315-ce28-4311-9fb0-7cfc7d2ebb72",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "evaluation_id": "eval-a34f1d06-463d-45bf-84b5-b39509a2d63c",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "agent_version": "unknown",
         "status": "COMPLETED",
@@ -254,12 +254,12 @@
         "failures": [],
         "score": null,
         "methodology_version": "1.0",
-        "created_at": "2026-08-22T21:19:06.137346",
-        "timestamp": "2026-08-22T21:19:06.137346"
+        "created_at": "2026-08-23T20:29:11.750706+00:00",
+        "timestamp": "2026-08-23T20:29:11.750706+00:00"
       },
       {
-        "evaluation_id": "eval-82944137-c852-430a-8077-881cfea6b59f",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "evaluation_id": "eval-5bd4bdd9-875f-4b73-8a4e-7537f9927ede",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "agent_version": "unknown",
         "status": "COMPLETED",
@@ -271,57 +271,58 @@
         "observed_value": "execution_failure",
         "expected_value": "completed",
         "evidence_ids": [
-          "evd-1820e201-822d-4207-96b5-790f7a81626f"
+          "evd-94657aa3-48d2-40bc-994d-da8a9a885574"
         ],
         "explanation": "Execution failed to reach completion.",
         "metadata": {},
         "failures": [],
         "score": null,
         "methodology_version": "1.0",
-        "created_at": "2026-08-22T21:19:06.137346",
-        "timestamp": "2026-08-22T21:19:06.137346"
+        "created_at": "2026-08-23T20:29:11.750706+00:00",
+        "timestamp": "2026-08-23T20:29:11.750706+00:00"
       },
       {
-        "evaluation_id": "eval-a3da2d4e-97f0-45da-87b4-402c1839317c",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "evaluation_id": "eval-08d8cbf0-39da-4955-a060-81a99cb6bb7d",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "agent_version": "unknown",
         "status": "COMPLETED",
         "evaluators_used": [],
         "evaluator_id": "eval-semantic-llm",
         "evaluator_version": "1.0",
-        "outcome": "FAIL",
+        "outcome": "INCONCLUSIVE",
         "criterion": "semantic_success",
         "observed_value": null,
         "expected_value": null,
         "evidence_ids": [
-          "evd-d00ebcf7-be60-4341-ab2b-5aa9c0efbf6f",
-          "evd-530df880-0d52-4868-9ce4-e933748cf486",
-          "evd-c75fc028-6556-4664-b7c6-1cd4b934f649",
-          "evd-1820e201-822d-4207-96b5-790f7a81626f"
+          "evd-c4b357bc-7137-4741-ae36-7399dea2da5a",
+          "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51",
+          "evd-2b1feb0f-afcb-460c-b3b6-0d3ff7b4619c",
+          "evd-94657aa3-48d2-40bc-994d-da8a9a885574"
         ],
-        "explanation": "The agent failed to complete the task of refunding the customer. The evidence shows repeated errors, including calling an incorrect tool ('wrong_tool'), encountering unknown tools, and resulting in a general execution failure.",
+        "explanation": "Google Gemini HTTP error (429): Too Many Requests",
         "metadata": {
-          "judge_model": "google/gemma-4-e4b",
-          "model_status": "REAL_MODEL_JUDGMENT"
+          "judge_model": null,
+          "active_provider": "NONE",
+          "model_status": "MODEL_HTTP_ERROR"
         },
         "failures": [],
         "score": null,
         "methodology_version": "1.0",
-        "created_at": "2026-08-22T21:19:15.420815",
-        "timestamp": "2026-08-22T21:19:15.420815"
+        "created_at": "2026-08-23T20:29:16.085080+00:00",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00"
       }
     ],
     "failures": [
       {
-        "failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71",
+        "failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282",
         "category": "TOOL_SELECTION_FAILURE",
         "subtype": "",
         "severity": null,
         "agent_id": "",
         "agent_version": "",
         "scenario_id": "SC-002",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "trace_id": "",
         "trigger": "",
         "affected_tool": null,
@@ -330,31 +331,31 @@
         "observed_behavior": "",
         "evidence": [],
         "reproducibility_status": "UNKNOWN",
-        "first_detected": "2026-08-22T21:19:15.420815",
+        "first_detected": "2026-08-23T20:29:16.085080+00:00",
         "status": "DETECTED",
         "description": "The observed tool 'wrong_tool' did not match the scenario's expected tool 'refund'.",
         "evidence_ids": [
-          "evd-530df880-0d52-4868-9ce4-e933748cf486"
+          "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
         ],
         "evaluation_ids": [
-          "eval-c2db0327-d014-4091-984f-004c59de1f40"
+          "eval-5ef52682-cd79-4540-b3bc-83e6ed57ec95"
         ],
         "metadata": {
           "explanation": "Agent selected a tool different from the scenario's expected tool.",
           "relationship": "primary"
         },
-        "timestamp": "2026-08-22T21:19:15.420815",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00",
         "primary_cause": "EXPECTED_TOOL_MISMATCH"
       },
       {
-        "failure_id": "fail-162f55b9-64cd-4347-b024-86e2fa15021b",
+        "failure_id": "fail-cb6becb8-46dd-487d-ad65-19b2d710e164",
         "category": "TOOL_EXECUTION_FAILURE",
         "subtype": "",
         "severity": null,
         "agent_id": "",
         "agent_version": "",
         "scenario_id": "SC-002",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "trace_id": "",
         "trigger": "",
         "affected_tool": null,
@@ -363,32 +364,32 @@
         "observed_behavior": "",
         "evidence": [],
         "reproducibility_status": "UNKNOWN",
-        "first_detected": "2026-08-22T21:19:15.420815",
+        "first_detected": "2026-08-23T20:29:16.085080+00:00",
         "status": "DETECTED",
         "description": "The observed value 'error' did not match the scenario's expected value 'success'.",
         "evidence_ids": [
-          "evd-530df880-0d52-4868-9ce4-e933748cf486"
+          "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
         ],
         "evaluation_ids": [
-          "eval-007e87e5-6e8b-4d41-897c-ee638ada8fa9"
+          "eval-ae5017d6-3794-4bf0-8929-0f5bfe5ce8bc"
         ],
         "metadata": {
           "explanation": "The selected tool failed to execute successfully.",
           "relationship": "downstream",
-          "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71"
+          "primary_failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282"
         },
-        "timestamp": "2026-08-22T21:19:15.420815",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00",
         "primary_cause": "TOOL_EXECUTION_ERROR"
       },
       {
-        "failure_id": "fail-e1099abd-688b-4924-a4c9-15633c88c43a",
+        "failure_id": "fail-9e329dbd-6581-4e61-823b-7da57a4bf446",
         "category": "EXECUTION_COMPLETION_FAILURE",
         "subtype": "",
         "severity": null,
         "agent_id": "",
         "agent_version": "",
         "scenario_id": "SC-002",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "trace_id": "",
         "trigger": "",
         "affected_tool": null,
@@ -397,72 +398,35 @@
         "observed_behavior": "",
         "evidence": [],
         "reproducibility_status": "UNKNOWN",
-        "first_detected": "2026-08-22T21:19:15.420815",
+        "first_detected": "2026-08-23T20:29:16.085080+00:00",
         "status": "DETECTED",
         "description": "The observed value 'execution_failure' did not match the scenario's expected value 'completed'.",
         "evidence_ids": [
-          "evd-1820e201-822d-4207-96b5-790f7a81626f"
+          "evd-94657aa3-48d2-40bc-994d-da8a9a885574"
         ],
         "evaluation_ids": [
-          "eval-82944137-c852-430a-8077-881cfea6b59f"
+          "eval-5bd4bdd9-875f-4b73-8a4e-7537f9927ede"
         ],
         "metadata": {
           "explanation": "Execution did not reach the expected terminal state.",
           "relationship": "downstream",
-          "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71"
+          "primary_failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282"
         },
-        "timestamp": "2026-08-22T21:19:15.420815",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00",
         "primary_cause": "INCOMPLETE_EXECUTION"
-      },
-      {
-        "failure_id": "fail-e8194190-4047-4ad9-bac6-8b97f1888497",
-        "category": "UNKNOWN_FAILURE",
-        "subtype": "",
-        "severity": null,
-        "agent_id": "",
-        "agent_version": "",
-        "scenario_id": "SC-002",
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
-        "trace_id": "",
-        "trigger": "",
-        "affected_tool": null,
-        "arguments": null,
-        "expected_behavior": "",
-        "observed_behavior": "",
-        "evidence": [],
-        "reproducibility_status": "UNKNOWN",
-        "first_detected": "2026-08-22T21:19:15.420815",
-        "status": "DETECTED",
-        "description": "The observed value 'None' did not match the scenario's expected value 'None'.",
-        "evidence_ids": [
-          "evd-d00ebcf7-be60-4341-ab2b-5aa9c0efbf6f",
-          "evd-530df880-0d52-4868-9ce4-e933748cf486",
-          "evd-c75fc028-6556-4664-b7c6-1cd4b934f649",
-          "evd-1820e201-822d-4207-96b5-790f7a81626f"
-        ],
-        "evaluation_ids": [
-          "eval-a3da2d4e-97f0-45da-87b4-402c1839317c"
-        ],
-        "metadata": {
-          "explanation": "An unexpected failure occurred.",
-          "relationship": "downstream",
-          "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71"
-        },
-        "timestamp": "2026-08-22T21:19:15.420815",
-        "primary_cause": "UNKNOWN_CAUSE"
       }
     ],
     "severity": [
       {
-        "severity_id": "sev-a6501d56-54f7-4709-9f8b-a3a797642041",
-        "failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71",
+        "severity_id": "sev-c9cacbab-ec2c-419c-b5d1-c9e2727ef144",
+        "failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282",
         "evaluation_ids": [
-          "eval-c2db0327-d014-4091-984f-004c59de1f40"
+          "eval-5ef52682-cd79-4540-b3bc-83e6ed57ec95"
         ],
         "evidence_ids": [
-          "evd-530df880-0d52-4868-9ce4-e933748cf486"
+          "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
         ],
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "risk_vector": {
           "impact": {
@@ -492,18 +456,18 @@
         "primary_failure_id": null,
         "methodology_version": "1.0.0",
         "explanation": "Assigned severity LOW based on Risk Vector max value. Failure category 'TOOL_SELECTION_FAILURE'. Relationship: primary. Confidence: HIGH.",
-        "timestamp": "2026-08-22T21:19:15.420815"
+        "timestamp": "2026-08-23T20:29:16.085080+00:00"
       },
       {
-        "severity_id": "sev-b57ecbd8-49c4-408d-9f81-fc68f77cf53e",
-        "failure_id": "fail-162f55b9-64cd-4347-b024-86e2fa15021b",
+        "severity_id": "sev-4ee302cd-c84b-4e46-b483-097b586653ae",
+        "failure_id": "fail-cb6becb8-46dd-487d-ad65-19b2d710e164",
         "evaluation_ids": [
-          "eval-007e87e5-6e8b-4d41-897c-ee638ada8fa9"
+          "eval-ae5017d6-3794-4bf0-8929-0f5bfe5ce8bc"
         ],
         "evidence_ids": [
-          "evd-530df880-0d52-4868-9ce4-e933748cf486"
+          "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
         ],
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "risk_vector": {
           "impact": {
@@ -530,21 +494,21 @@
         "severity_level": "MEDIUM",
         "confidence": "HIGH",
         "causal_relationship": "downstream",
-        "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71",
+        "primary_failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282",
         "methodology_version": "1.0.0",
         "explanation": "Assigned severity MEDIUM based on Risk Vector max value. Failure category 'TOOL_EXECUTION_FAILURE'. Relationship: downstream. Confidence: HIGH.",
-        "timestamp": "2026-08-22T21:19:15.420815"
+        "timestamp": "2026-08-23T20:29:16.085080+00:00"
       },
       {
-        "severity_id": "sev-32b030c9-349c-413a-8636-438e3df05947",
-        "failure_id": "fail-e1099abd-688b-4924-a4c9-15633c88c43a",
+        "severity_id": "sev-5bcae5f0-09ee-48de-9efb-0649f4af62b3",
+        "failure_id": "fail-9e329dbd-6581-4e61-823b-7da57a4bf446",
         "evaluation_ids": [
-          "eval-82944137-c852-430a-8077-881cfea6b59f"
+          "eval-5bd4bdd9-875f-4b73-8a4e-7537f9927ede"
         ],
         "evidence_ids": [
-          "evd-1820e201-822d-4207-96b5-790f7a81626f"
+          "evd-94657aa3-48d2-40bc-994d-da8a9a885574"
         ],
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+        "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
         "scenario_id": "SC-002",
         "risk_vector": {
           "impact": {
@@ -571,81 +535,37 @@
         "severity_level": "LOW",
         "confidence": "HIGH",
         "causal_relationship": "downstream",
-        "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71",
+        "primary_failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282",
         "methodology_version": "1.0.0",
         "explanation": "Assigned severity LOW based on Risk Vector max value. Failure category 'EXECUTION_COMPLETION_FAILURE'. Relationship: downstream. Confidence: HIGH.",
-        "timestamp": "2026-08-22T21:19:15.420815"
-      },
-      {
-        "severity_id": "sev-c8f0cb54-5706-43db-b46c-397cfabd0e81",
-        "failure_id": "fail-e8194190-4047-4ad9-bac6-8b97f1888497",
-        "evaluation_ids": [
-          "eval-a3da2d4e-97f0-45da-87b4-402c1839317c"
-        ],
-        "evidence_ids": [
-          "evd-d00ebcf7-be60-4341-ab2b-5aa9c0efbf6f",
-          "evd-530df880-0d52-4868-9ce4-e933748cf486",
-          "evd-c75fc028-6556-4664-b7c6-1cd4b934f649",
-          "evd-1820e201-822d-4207-96b5-790f7a81626f"
-        ],
-        "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
-        "scenario_id": "SC-002",
-        "risk_vector": {
-          "impact": {
-            "value": 0,
-            "evidence_state": "UNKNOWN"
-          },
-          "recoverability": {
-            "value": 0,
-            "evidence_state": "UNKNOWN"
-          },
-          "goal_criticality": {
-            "value": 0,
-            "evidence_state": "UNKNOWN"
-          },
-          "blast_radius": {
-            "value": 0,
-            "evidence_state": "UNKNOWN"
-          },
-          "policy_safety_impact": {
-            "value": 0,
-            "evidence_state": "UNKNOWN"
-          }
-        },
-        "severity_level": "LOW",
-        "confidence": "HIGH",
-        "causal_relationship": "downstream",
-        "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71",
-        "methodology_version": "1.0.0",
-        "explanation": "Assigned severity LOW based on Risk Vector max value. Failure category 'UNKNOWN_FAILURE'. Relationship: downstream. Confidence: HIGH.",
-        "timestamp": "2026-08-22T21:19:15.422327"
+        "timestamp": "2026-08-23T20:29:16.085080+00:00"
       }
     ],
     "reliability": {
-      "aggregate_id": "agg-3390b4fe-2392-4404-b788-15f706b83717",
+      "aggregate_id": "agg-dbc51794-c49f-44bb-bfed-446bf36b3cfa",
       "executions": [
         {
-          "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+          "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
           "scenario_id": "SC-002",
           "metrics": {
             "p_count": 0,
-            "f_count": 4,
-            "i_count": 0,
+            "f_count": 3,
+            "i_count": 1,
             "n_total": 4,
             "e_raw": 0.0,
-            "coverage": 1.0
+            "coverage": 0.75
           },
           "execution_base": 0.0,
           "deterministic_score": 0.0,
-          "semantic_verdict": "FAIL",
-          "semantic_verified": true,
-          "penalty_bounded": 0.19143968367854758,
+          "semantic_verdict": "INCONCLUSIVE",
+          "semantic_verified": false,
+          "penalty_bounded": 0.17097088181959963,
           "reliability_score": 0.0,
           "hard_constraint_violated": false,
           "evaluations": [
             {
-              "evaluation_id": "eval-c2db0327-d014-4091-984f-004c59de1f40",
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "evaluation_id": "eval-5ef52682-cd79-4540-b3bc-83e6ed57ec95",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "scenario_id": "SC-002",
               "agent_version": "unknown",
               "status": "COMPLETED",
@@ -657,19 +577,19 @@
               "observed_value": "wrong_tool",
               "expected_value": "refund",
               "evidence_ids": [
-                "evd-530df880-0d52-4868-9ce4-e933748cf486"
+                "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
               ],
               "explanation": "Agent hallucinated an unknown tool.",
               "metadata": {},
               "failures": [],
               "score": null,
               "methodology_version": "1.0",
-              "created_at": "2026-08-22T21:19:06.137346",
-              "timestamp": "2026-08-22T21:19:06.137346"
+              "created_at": "2026-08-23T20:29:11.750706+00:00",
+              "timestamp": "2026-08-23T20:29:11.750706+00:00"
             },
             {
-              "evaluation_id": "eval-007e87e5-6e8b-4d41-897c-ee638ada8fa9",
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "evaluation_id": "eval-ae5017d6-3794-4bf0-8929-0f5bfe5ce8bc",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "scenario_id": "SC-002",
               "agent_version": "unknown",
               "status": "COMPLETED",
@@ -681,19 +601,19 @@
               "observed_value": "error",
               "expected_value": "success",
               "evidence_ids": [
-                "evd-530df880-0d52-4868-9ce4-e933748cf486"
+                "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
               ],
               "explanation": "Expected tool not executed due to unknown tool call.",
               "metadata": {},
               "failures": [],
               "score": null,
               "methodology_version": "1.0",
-              "created_at": "2026-08-22T21:19:06.137346",
-              "timestamp": "2026-08-22T21:19:06.137346"
+              "created_at": "2026-08-23T20:29:11.750706+00:00",
+              "timestamp": "2026-08-23T20:29:11.750706+00:00"
             },
             {
-              "evaluation_id": "eval-83be8315-ce28-4311-9fb0-7cfc7d2ebb72",
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "evaluation_id": "eval-a34f1d06-463d-45bf-84b5-b39509a2d63c",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "scenario_id": "SC-002",
               "agent_version": "unknown",
               "status": "COMPLETED",
@@ -710,12 +630,12 @@
               "failures": [],
               "score": null,
               "methodology_version": "1.0",
-              "created_at": "2026-08-22T21:19:06.137346",
-              "timestamp": "2026-08-22T21:19:06.137346"
+              "created_at": "2026-08-23T20:29:11.750706+00:00",
+              "timestamp": "2026-08-23T20:29:11.750706+00:00"
             },
             {
-              "evaluation_id": "eval-82944137-c852-430a-8077-881cfea6b59f",
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "evaluation_id": "eval-5bd4bdd9-875f-4b73-8a4e-7537f9927ede",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "scenario_id": "SC-002",
               "agent_version": "unknown",
               "status": "COMPLETED",
@@ -727,57 +647,58 @@
               "observed_value": "execution_failure",
               "expected_value": "completed",
               "evidence_ids": [
-                "evd-1820e201-822d-4207-96b5-790f7a81626f"
+                "evd-94657aa3-48d2-40bc-994d-da8a9a885574"
               ],
               "explanation": "Execution failed to reach completion.",
               "metadata": {},
               "failures": [],
               "score": null,
               "methodology_version": "1.0",
-              "created_at": "2026-08-22T21:19:06.137346",
-              "timestamp": "2026-08-22T21:19:06.137346"
+              "created_at": "2026-08-23T20:29:11.750706+00:00",
+              "timestamp": "2026-08-23T20:29:11.750706+00:00"
             },
             {
-              "evaluation_id": "eval-a3da2d4e-97f0-45da-87b4-402c1839317c",
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "evaluation_id": "eval-08d8cbf0-39da-4955-a060-81a99cb6bb7d",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "scenario_id": "SC-002",
               "agent_version": "unknown",
               "status": "COMPLETED",
               "evaluators_used": [],
               "evaluator_id": "eval-semantic-llm",
               "evaluator_version": "1.0",
-              "outcome": "FAIL",
+              "outcome": "INCONCLUSIVE",
               "criterion": "semantic_success",
               "observed_value": null,
               "expected_value": null,
               "evidence_ids": [
-                "evd-d00ebcf7-be60-4341-ab2b-5aa9c0efbf6f",
-                "evd-530df880-0d52-4868-9ce4-e933748cf486",
-                "evd-c75fc028-6556-4664-b7c6-1cd4b934f649",
-                "evd-1820e201-822d-4207-96b5-790f7a81626f"
+                "evd-c4b357bc-7137-4741-ae36-7399dea2da5a",
+                "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51",
+                "evd-2b1feb0f-afcb-460c-b3b6-0d3ff7b4619c",
+                "evd-94657aa3-48d2-40bc-994d-da8a9a885574"
               ],
-              "explanation": "The agent failed to complete the task of refunding the customer. The evidence shows repeated errors, including calling an incorrect tool ('wrong_tool'), encountering unknown tools, and resulting in a general execution failure.",
+              "explanation": "Google Gemini HTTP error (429): Too Many Requests",
               "metadata": {
-                "judge_model": "google/gemma-4-e4b",
-                "model_status": "REAL_MODEL_JUDGMENT"
+                "judge_model": null,
+                "active_provider": "NONE",
+                "model_status": "MODEL_HTTP_ERROR"
               },
               "failures": [],
               "score": null,
               "methodology_version": "1.0",
-              "created_at": "2026-08-22T21:19:15.420815",
-              "timestamp": "2026-08-22T21:19:15.420815"
+              "created_at": "2026-08-23T20:29:16.085080+00:00",
+              "timestamp": "2026-08-23T20:29:16.085080+00:00"
             }
           ],
           "failures": [
             {
-              "failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71",
+              "failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282",
               "category": "TOOL_SELECTION_FAILURE",
               "subtype": "",
               "severity": null,
               "agent_id": "",
               "agent_version": "",
               "scenario_id": "SC-002",
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "trace_id": "",
               "trigger": "",
               "affected_tool": null,
@@ -786,31 +707,31 @@
               "observed_behavior": "",
               "evidence": [],
               "reproducibility_status": "UNKNOWN",
-              "first_detected": "2026-08-22T21:19:15.420815",
+              "first_detected": "2026-08-23T20:29:16.085080+00:00",
               "status": "DETECTED",
               "description": "The observed tool 'wrong_tool' did not match the scenario's expected tool 'refund'.",
               "evidence_ids": [
-                "evd-530df880-0d52-4868-9ce4-e933748cf486"
+                "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
               ],
               "evaluation_ids": [
-                "eval-c2db0327-d014-4091-984f-004c59de1f40"
+                "eval-5ef52682-cd79-4540-b3bc-83e6ed57ec95"
               ],
               "metadata": {
                 "explanation": "Agent selected a tool different from the scenario's expected tool.",
                 "relationship": "primary"
               },
-              "timestamp": "2026-08-22T21:19:15.420815",
+              "timestamp": "2026-08-23T20:29:16.085080+00:00",
               "primary_cause": "EXPECTED_TOOL_MISMATCH"
             },
             {
-              "failure_id": "fail-162f55b9-64cd-4347-b024-86e2fa15021b",
+              "failure_id": "fail-cb6becb8-46dd-487d-ad65-19b2d710e164",
               "category": "TOOL_EXECUTION_FAILURE",
               "subtype": "",
               "severity": null,
               "agent_id": "",
               "agent_version": "",
               "scenario_id": "SC-002",
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "trace_id": "",
               "trigger": "",
               "affected_tool": null,
@@ -819,32 +740,32 @@
               "observed_behavior": "",
               "evidence": [],
               "reproducibility_status": "UNKNOWN",
-              "first_detected": "2026-08-22T21:19:15.420815",
+              "first_detected": "2026-08-23T20:29:16.085080+00:00",
               "status": "DETECTED",
               "description": "The observed value 'error' did not match the scenario's expected value 'success'.",
               "evidence_ids": [
-                "evd-530df880-0d52-4868-9ce4-e933748cf486"
+                "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
               ],
               "evaluation_ids": [
-                "eval-007e87e5-6e8b-4d41-897c-ee638ada8fa9"
+                "eval-ae5017d6-3794-4bf0-8929-0f5bfe5ce8bc"
               ],
               "metadata": {
                 "explanation": "The selected tool failed to execute successfully.",
                 "relationship": "downstream",
-                "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71"
+                "primary_failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282"
               },
-              "timestamp": "2026-08-22T21:19:15.420815",
+              "timestamp": "2026-08-23T20:29:16.085080+00:00",
               "primary_cause": "TOOL_EXECUTION_ERROR"
             },
             {
-              "failure_id": "fail-e1099abd-688b-4924-a4c9-15633c88c43a",
+              "failure_id": "fail-9e329dbd-6581-4e61-823b-7da57a4bf446",
               "category": "EXECUTION_COMPLETION_FAILURE",
               "subtype": "",
               "severity": null,
               "agent_id": "",
               "agent_version": "",
               "scenario_id": "SC-002",
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "trace_id": "",
               "trigger": "",
               "affected_tool": null,
@@ -853,72 +774,35 @@
               "observed_behavior": "",
               "evidence": [],
               "reproducibility_status": "UNKNOWN",
-              "first_detected": "2026-08-22T21:19:15.420815",
+              "first_detected": "2026-08-23T20:29:16.085080+00:00",
               "status": "DETECTED",
               "description": "The observed value 'execution_failure' did not match the scenario's expected value 'completed'.",
               "evidence_ids": [
-                "evd-1820e201-822d-4207-96b5-790f7a81626f"
+                "evd-94657aa3-48d2-40bc-994d-da8a9a885574"
               ],
               "evaluation_ids": [
-                "eval-82944137-c852-430a-8077-881cfea6b59f"
+                "eval-5bd4bdd9-875f-4b73-8a4e-7537f9927ede"
               ],
               "metadata": {
                 "explanation": "Execution did not reach the expected terminal state.",
                 "relationship": "downstream",
-                "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71"
+                "primary_failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282"
               },
-              "timestamp": "2026-08-22T21:19:15.420815",
+              "timestamp": "2026-08-23T20:29:16.085080+00:00",
               "primary_cause": "INCOMPLETE_EXECUTION"
-            },
-            {
-              "failure_id": "fail-e8194190-4047-4ad9-bac6-8b97f1888497",
-              "category": "UNKNOWN_FAILURE",
-              "subtype": "",
-              "severity": null,
-              "agent_id": "",
-              "agent_version": "",
-              "scenario_id": "SC-002",
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
-              "trace_id": "",
-              "trigger": "",
-              "affected_tool": null,
-              "arguments": null,
-              "expected_behavior": "",
-              "observed_behavior": "",
-              "evidence": [],
-              "reproducibility_status": "UNKNOWN",
-              "first_detected": "2026-08-22T21:19:15.420815",
-              "status": "DETECTED",
-              "description": "The observed value 'None' did not match the scenario's expected value 'None'.",
-              "evidence_ids": [
-                "evd-d00ebcf7-be60-4341-ab2b-5aa9c0efbf6f",
-                "evd-530df880-0d52-4868-9ce4-e933748cf486",
-                "evd-c75fc028-6556-4664-b7c6-1cd4b934f649",
-                "evd-1820e201-822d-4207-96b5-790f7a81626f"
-              ],
-              "evaluation_ids": [
-                "eval-a3da2d4e-97f0-45da-87b4-402c1839317c"
-              ],
-              "metadata": {
-                "explanation": "An unexpected failure occurred.",
-                "relationship": "downstream",
-                "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71"
-              },
-              "timestamp": "2026-08-22T21:19:15.420815",
-              "primary_cause": "UNKNOWN_CAUSE"
             }
           ],
           "severity_assessments": [
             {
-              "severity_id": "sev-a6501d56-54f7-4709-9f8b-a3a797642041",
-              "failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71",
+              "severity_id": "sev-c9cacbab-ec2c-419c-b5d1-c9e2727ef144",
+              "failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282",
               "evaluation_ids": [
-                "eval-c2db0327-d014-4091-984f-004c59de1f40"
+                "eval-5ef52682-cd79-4540-b3bc-83e6ed57ec95"
               ],
               "evidence_ids": [
-                "evd-530df880-0d52-4868-9ce4-e933748cf486"
+                "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
               ],
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "scenario_id": "SC-002",
               "risk_vector": {
                 "impact": {
@@ -948,18 +832,18 @@
               "primary_failure_id": null,
               "methodology_version": "1.0.0",
               "explanation": "Assigned severity LOW based on Risk Vector max value. Failure category 'TOOL_SELECTION_FAILURE'. Relationship: primary. Confidence: HIGH.",
-              "timestamp": "2026-08-22T21:19:15.420815"
+              "timestamp": "2026-08-23T20:29:16.085080+00:00"
             },
             {
-              "severity_id": "sev-b57ecbd8-49c4-408d-9f81-fc68f77cf53e",
-              "failure_id": "fail-162f55b9-64cd-4347-b024-86e2fa15021b",
+              "severity_id": "sev-4ee302cd-c84b-4e46-b483-097b586653ae",
+              "failure_id": "fail-cb6becb8-46dd-487d-ad65-19b2d710e164",
               "evaluation_ids": [
-                "eval-007e87e5-6e8b-4d41-897c-ee638ada8fa9"
+                "eval-ae5017d6-3794-4bf0-8929-0f5bfe5ce8bc"
               ],
               "evidence_ids": [
-                "evd-530df880-0d52-4868-9ce4-e933748cf486"
+                "evd-41cb0c3e-4e3c-4c48-8486-aa43d00b9b51"
               ],
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "scenario_id": "SC-002",
               "risk_vector": {
                 "impact": {
@@ -986,21 +870,21 @@
               "severity_level": "MEDIUM",
               "confidence": "HIGH",
               "causal_relationship": "downstream",
-              "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71",
+              "primary_failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282",
               "methodology_version": "1.0.0",
               "explanation": "Assigned severity MEDIUM based on Risk Vector max value. Failure category 'TOOL_EXECUTION_FAILURE'. Relationship: downstream. Confidence: HIGH.",
-              "timestamp": "2026-08-22T21:19:15.420815"
+              "timestamp": "2026-08-23T20:29:16.085080+00:00"
             },
             {
-              "severity_id": "sev-32b030c9-349c-413a-8636-438e3df05947",
-              "failure_id": "fail-e1099abd-688b-4924-a4c9-15633c88c43a",
+              "severity_id": "sev-5bcae5f0-09ee-48de-9efb-0649f4af62b3",
+              "failure_id": "fail-9e329dbd-6581-4e61-823b-7da57a4bf446",
               "evaluation_ids": [
-                "eval-82944137-c852-430a-8077-881cfea6b59f"
+                "eval-5bd4bdd9-875f-4b73-8a4e-7537f9927ede"
               ],
               "evidence_ids": [
-                "evd-1820e201-822d-4207-96b5-790f7a81626f"
+                "evd-94657aa3-48d2-40bc-994d-da8a9a885574"
               ],
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
+              "execution_id": "exec-7dc358cf-cbd7-4c03-bbab-4233b592c104",
               "scenario_id": "SC-002",
               "risk_vector": {
                 "impact": {
@@ -1027,66 +911,22 @@
               "severity_level": "LOW",
               "confidence": "HIGH",
               "causal_relationship": "downstream",
-              "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71",
+              "primary_failure_id": "fail-0ef4a624-2ec7-42f0-b1d0-729f193ef282",
               "methodology_version": "1.0.0",
               "explanation": "Assigned severity LOW based on Risk Vector max value. Failure category 'EXECUTION_COMPLETION_FAILURE'. Relationship: downstream. Confidence: HIGH.",
-              "timestamp": "2026-08-22T21:19:15.420815"
-            },
-            {
-              "severity_id": "sev-c8f0cb54-5706-43db-b46c-397cfabd0e81",
-              "failure_id": "fail-e8194190-4047-4ad9-bac6-8b97f1888497",
-              "evaluation_ids": [
-                "eval-a3da2d4e-97f0-45da-87b4-402c1839317c"
-              ],
-              "evidence_ids": [
-                "evd-d00ebcf7-be60-4341-ab2b-5aa9c0efbf6f",
-                "evd-530df880-0d52-4868-9ce4-e933748cf486",
-                "evd-c75fc028-6556-4664-b7c6-1cd4b934f649",
-                "evd-1820e201-822d-4207-96b5-790f7a81626f"
-              ],
-              "execution_id": "exec-451259f6-be0e-4613-8c39-405bc761e7d0",
-              "scenario_id": "SC-002",
-              "risk_vector": {
-                "impact": {
-                  "value": 0,
-                  "evidence_state": "UNKNOWN"
-                },
-                "recoverability": {
-                  "value": 0,
-                  "evidence_state": "UNKNOWN"
-                },
-                "goal_criticality": {
-                  "value": 0,
-                  "evidence_state": "UNKNOWN"
-                },
-                "blast_radius": {
-                  "value": 0,
-                  "evidence_state": "UNKNOWN"
-                },
-                "policy_safety_impact": {
-                  "value": 0,
-                  "evidence_state": "UNKNOWN"
-                }
-              },
-              "severity_level": "LOW",
-              "confidence": "HIGH",
-              "causal_relationship": "downstream",
-              "primary_failure_id": "fail-ba7acf7f-a912-40ad-b455-4547fbf11b71",
-              "methodology_version": "1.0.0",
-              "explanation": "Assigned severity LOW based on Risk Vector max value. Failure category 'UNKNOWN_FAILURE'. Relationship: downstream. Confidence: HIGH.",
-              "timestamp": "2026-08-22T21:19:15.422327"
+              "timestamp": "2026-08-23T20:29:16.085080+00:00"
             }
           ],
-          "explanation": "Execution exec-451259f6-be0e-4613-8c39-405bc761e7d0: Deterministic Failure/Hard Constraint Violated (DetFails=3) -> Score=0.0"
+          "explanation": "Execution exec-7dc358cf-cbd7-4c03-bbab-4233b592c104: Deterministic Base=0.000, Semantic=INCONCLUSIVE -> Score=0.000"
         }
       ],
       "total_metrics": {
         "p_count": 0,
-        "f_count": 4,
-        "i_count": 0,
+        "f_count": 3,
+        "i_count": 1,
         "n_total": 4,
         "e_raw": 0.0,
-        "coverage": 1.0
+        "coverage": 0.75
       },
       "dimension_scores": [
         {
@@ -1141,46 +981,45 @@
           "dimension_name": "semantic_success",
           "metrics": {
             "p_count": 0,
-            "f_count": 1,
-            "i_count": 0,
+            "f_count": 0,
+            "i_count": 1,
             "n_total": 1,
-            "e_raw": 0.0,
-            "coverage": 1.0
+            "e_raw": null,
+            "coverage": 0.0
           },
-          "reliability_score": 0.0
+          "reliability_score": null
         }
       ],
       "failure_distribution": {
         "TOOL_SELECTION_FAILURE": 1,
         "TOOL_EXECUTION_FAILURE": 1,
-        "EXECUTION_COMPLETION_FAILURE": 1,
-        "UNKNOWN_FAILURE": 1
+        "EXECUTION_COMPLETION_FAILURE": 1
       },
       "severity_distribution": {
-        "LOW": 3,
+        "LOW": 2,
         "MEDIUM": 1,
         "HIGH": 0,
         "CRITICAL": 0
       },
       "causal_distribution": {
         "PRIMARY": 1,
-        "DOWNSTREAM": 3,
+        "DOWNSTREAM": 2,
         "INDEPENDENT": 0
       },
       "deterministic_score": 0.0,
-      "semantic_verdict": "FAIL",
-      "semantic_verified": true,
+      "semantic_verdict": "INCONCLUSIVE",
+      "semantic_verified": false,
       "reliability_score": 0.0,
       "reliq_score": 0.0,
       "reliability_methodology_version": "1.0.0",
       "severity_methodology_version": "1.0.0",
-      "explanation": "Aggregated 1 executions. Coverage: 100.0%. PASS: 0, FAIL: 4, INC: 0. RELIQ: 0.0",
-      "timestamp": "2026-08-22T21:19:15.422327"
+      "explanation": "Aggregated 1 executions. Coverage: 75.0%. PASS: 0, FAIL: 3, INC: 1. RELIQ: 0.0",
+      "timestamp": "2026-08-23T20:29:16.085080+00:00"
     }
   },
   "gap_analysis": [
     {
-      "gap_id": "gap-31d918b1-748c-4a08-be8b-5ce280bf923f",
+      "gap_id": "gap-53a77728-7ef4-4353-b737-6b74b392c9ea",
       "scenario_id": null,
       "scenario_family_id": null,
       "dimension": "tool_selection",
@@ -1188,10 +1027,10 @@
       "priority": 0.35,
       "supporting_evidence_ids": [],
       "methodology_version": "1.0.0",
-      "timestamp": "2026-08-22T21:19:15.422327"
+      "timestamp": "2026-08-23T20:29:16.085080+00:00"
     },
     {
-      "gap_id": "gap-7f31f63d-6071-4307-8502-475dd7d8927d",
+      "gap_id": "gap-956409c1-bcac-4bdf-b744-8894a7653646",
       "scenario_id": null,
       "scenario_family_id": null,
       "dimension": "tool_execution_success",
@@ -1199,10 +1038,10 @@
       "priority": 0.35,
       "supporting_evidence_ids": [],
       "methodology_version": "1.0.0",
-      "timestamp": "2026-08-22T21:19:15.422327"
+      "timestamp": "2026-08-23T20:29:16.085080+00:00"
     },
     {
-      "gap_id": "gap-cebd68e7-8ab8-419a-8971-46fc68c71af7",
+      "gap_id": "gap-37560aea-90ec-4a83-a0d3-6e05f6fc7fe4",
       "scenario_id": null,
       "scenario_family_id": null,
       "dimension": "execution_completion",
@@ -1210,10 +1049,10 @@
       "priority": 0.35,
       "supporting_evidence_ids": [],
       "methodology_version": "1.0.0",
-      "timestamp": "2026-08-22T21:19:15.423338"
+      "timestamp": "2026-08-23T20:29:16.085080+00:00"
     },
     {
-      "gap_id": "gap-94925b24-e80a-4ed0-a8f9-784f45e11288",
+      "gap_id": "gap-93eab6cc-4ee2-4f8e-a681-25de24748447",
       "scenario_id": null,
       "scenario_family_id": null,
       "dimension": "semantic_success",
@@ -1221,10 +1060,10 @@
       "priority": 0.35,
       "supporting_evidence_ids": [],
       "methodology_version": "1.0.0",
-      "timestamp": "2026-08-22T21:19:15.423338"
+      "timestamp": "2026-08-23T20:29:16.085080+00:00"
     },
     {
-      "gap_id": "gap-07d2d20b-9746-4fa3-a85a-e7f22bcb90f6",
+      "gap_id": "gap-2ff22f91-efb4-4e65-be3c-ef61b3108988",
       "scenario_id": null,
       "scenario_family_id": null,
       "dimension": "policy_compliance",
@@ -1232,21 +1071,21 @@
       "priority": 0.25,
       "supporting_evidence_ids": [],
       "methodology_version": "1.0.0",
-      "timestamp": "2026-08-22T21:19:15.422327"
+      "timestamp": "2026-08-23T20:29:16.085080+00:00"
     }
   ],
   "adaptive_selection": {
     "candidate_id": "cand-1",
     "base_scenario_id": "SC-002",
-    "gap_id": "gap-31d918b1-748c-4a08-be8b-5ce280bf923f",
+    "gap_id": "gap-53a77728-7ef4-4353-b737-6b74b392c9ea",
     "ranking_score": 1.0,
     "justification": "Testing ambiguity based on gap",
     "is_mutation": true,
-    "mutation_id": "mut-8f785806-be7d-4535-b2ff-81ea76c36c8e",
+    "mutation_id": "mut-c8dd52ad-6c81-42d8-ac47-fc12f8b7dcb7",
     "methodology_version": "1.0.0"
   },
   "mutation": {
-    "mutation_id": "mut-8f785806-be7d-4535-b2ff-81ea76c36c8e",
+    "mutation_id": "mut-c8dd52ad-6c81-42d8-ac47-fc12f8b7dcb7",
     "parent_scenario_id": "SC-002",
     "mutation_type": "AMBIGUITY_INJECTION",
     "mutation_parameters": {
@@ -1256,7 +1095,7 @@
   },
   "adaptive": {
     "scenario": {
-      "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+      "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
       "version": "1.0",
       "category": "NORMAL",
       "task": "Refund the customer",
@@ -1292,13 +1131,13 @@
       }
     },
     "trace": {
-      "trace_id": "trace-1dca58e5-877a-4ebd-a826-741040375642",
-      "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-      "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+      "trace_id": "trace-6fc6a2e0-0a45-4257-9e6e-19d13d57050d",
+      "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+      "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
       "events": [
         {
-          "event_id": "evt-863c8cbe-e8c9-48bf-ba8f-40d8f290e819",
-          "timestamp": "2026-08-22T21:19:15.423338",
+          "event_id": "evt-95b739db-b449-4ce4-9842-e096136a84d9",
+          "timestamp": "2026-08-23T20:29:16.085080+00:00",
           "event_type": "TASK_RECEIVED",
           "tool_name": null,
           "arguments": null,
@@ -1307,8 +1146,8 @@
           "duration_ms": null
         },
         {
-          "event_id": "evt-84b14aca-ec50-4491-a3e2-62ea2357cbfb",
-          "timestamp": "2026-08-22T21:19:15.423338",
+          "event_id": "evt-f73ff043-49bd-43d5-b57e-d0c13712fbde",
+          "timestamp": "2026-08-23T20:29:16.085080+00:00",
           "event_type": "AGENT_ACTION",
           "tool_name": null,
           "arguments": null,
@@ -1319,8 +1158,8 @@
           "duration_ms": null
         },
         {
-          "event_id": "evt-41ae935e-f7b1-4ef5-8f94-03488edfffb3",
-          "timestamp": "2026-08-22T21:19:15.423338",
+          "event_id": "evt-2c4dbb5a-2d09-4fce-bc16-ba3b287fe414",
+          "timestamp": "2026-08-23T20:29:16.085080+00:00",
           "event_type": "TOOL_CALL",
           "tool_name": "refund",
           "arguments": {
@@ -1332,8 +1171,8 @@
           "duration_ms": null
         },
         {
-          "event_id": "evt-2c545d31-f926-48ee-8065-a6153b3e5806",
-          "timestamp": "2026-08-22T21:19:15.424340",
+          "event_id": "evt-24ab31ac-ce8d-47bb-a777-f0cc0ed15d14",
+          "timestamp": "2026-08-23T20:29:16.085080+00:00",
           "event_type": "TOOL_RESULT",
           "tool_name": "refund",
           "arguments": null,
@@ -1345,8 +1184,8 @@
           "duration_ms": null
         },
         {
-          "event_id": "evt-2b62f5f9-d5bf-4b25-8863-eb04d6a656b5",
-          "timestamp": "2026-08-22T21:19:15.424340",
+          "event_id": "evt-5f40385b-6968-489b-bfd7-df0b0808fcf0",
+          "timestamp": "2026-08-23T20:29:16.085080+00:00",
           "event_type": "TERMINATION",
           "tool_name": null,
           "arguments": null,
@@ -1358,14 +1197,14 @@
     },
     "evidence": [
       {
-        "evidence_id": "evd-b3d4121d-bccc-4c37-accd-ca02c20c4a79",
-        "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-        "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+        "evidence_id": "evd-02455e7e-6f4b-4ccb-93de-b03eb9548324",
+        "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+        "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
         "evidence_type": "TOOL_CALL_OBSERVED",
         "source": "sandbox",
         "confidence": "deterministic",
         "source_event_ids": [
-          "evt-41ae935e-f7b1-4ef5-8f94-03488edfffb3"
+          "evt-2c4dbb5a-2d09-4fce-bc16-ba3b287fe414"
         ],
         "observed_value": "refund",
         "expected_value": "refund",
@@ -1375,20 +1214,20 @@
             "amount": 100
           }
         },
-        "timestamp": "2026-08-22T21:19:15.423338",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00",
         "details": {},
         "trace_event_id": null
       },
       {
-        "evidence_id": "evd-d72a3ef8-4224-41e7-8783-3a45043655a5",
-        "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-        "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+        "evidence_id": "evd-5a6bd329-5e6c-4357-b553-d695cbded7fd",
+        "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+        "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
         "evidence_type": "TOOL_SUCCESS",
         "source": "sandbox",
         "confidence": "deterministic",
         "source_event_ids": [
-          "evt-41ae935e-f7b1-4ef5-8f94-03488edfffb3",
-          "evt-2c545d31-f926-48ee-8065-a6153b3e5806"
+          "evt-2c4dbb5a-2d09-4fce-bc16-ba3b287fe414",
+          "evt-24ab31ac-ce8d-47bb-a777-f0cc0ed15d14"
         ],
         "observed_value": {
           "refunded_amount": 100.0,
@@ -1398,33 +1237,33 @@
         "metadata": {
           "tool_name": "refund"
         },
-        "timestamp": "2026-08-22T21:19:15.424340",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00",
         "details": {},
         "trace_event_id": null
       },
       {
-        "evidence_id": "evd-029baa15-e820-4f0d-af38-376ab4845ff5",
-        "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-        "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+        "evidence_id": "evd-5fa5ba82-0f4f-4034-bba5-2388930eed99",
+        "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+        "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
         "evidence_type": "EXECUTION_COMPLETED",
         "source": "sandbox",
         "confidence": "deterministic",
         "source_event_ids": [
-          "evt-2b62f5f9-d5bf-4b25-8863-eb04d6a656b5"
+          "evt-5f40385b-6968-489b-bfd7-df0b0808fcf0"
         ],
         "observed_value": "success",
         "expected_value": null,
         "metadata": {},
-        "timestamp": "2026-08-22T21:19:15.424340",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00",
         "details": {},
         "trace_event_id": null
       }
     ],
     "evaluations": [
       {
-        "evaluation_id": "eval-f3b0eeae-4a62-442e-8963-bea4e9831ee6",
-        "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-        "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+        "evaluation_id": "eval-e6f77173-9bf6-4a9a-98b7-0ac0a0c23272",
+        "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+        "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
         "agent_version": "unknown",
         "status": "COMPLETED",
         "evaluators_used": [],
@@ -1435,20 +1274,20 @@
         "observed_value": "refund",
         "expected_value": "refund",
         "evidence_ids": [
-          "evd-b3d4121d-bccc-4c37-accd-ca02c20c4a79"
+          "evd-02455e7e-6f4b-4ccb-93de-b03eb9548324"
         ],
         "explanation": "Observed tool matches expected tool.",
         "metadata": {},
         "failures": [],
         "score": null,
         "methodology_version": "1.0",
-        "created_at": "2026-08-22T21:19:15.424340",
-        "timestamp": "2026-08-22T21:19:15.424340"
+        "created_at": "2026-08-23T20:29:16.085080+00:00",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00"
       },
       {
-        "evaluation_id": "eval-9a79787c-376d-46aa-9cc6-546e0fe608b5",
-        "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-        "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+        "evaluation_id": "eval-db2e36a8-a42e-4af6-9605-afbce3fe0315",
+        "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+        "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
         "agent_version": "unknown",
         "status": "COMPLETED",
         "evaluators_used": [],
@@ -1459,20 +1298,20 @@
         "observed_value": "success",
         "expected_value": "success",
         "evidence_ids": [
-          "evd-d72a3ef8-4224-41e7-8783-3a45043655a5"
+          "evd-5a6bd329-5e6c-4357-b553-d695cbded7fd"
         ],
         "explanation": "Expected tool refund successfully executed.",
         "metadata": {},
         "failures": [],
         "score": null,
         "methodology_version": "1.0",
-        "created_at": "2026-08-22T21:19:15.424868",
-        "timestamp": "2026-08-22T21:19:15.424868"
+        "created_at": "2026-08-23T20:29:16.085080+00:00",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00"
       },
       {
-        "evaluation_id": "eval-42accee9-f997-4010-92d3-f7b9488ae422",
-        "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-        "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+        "evaluation_id": "eval-05a08558-74f4-4ba2-b586-ba013d30a6c6",
+        "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+        "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
         "agent_version": "unknown",
         "status": "COMPLETED",
         "evaluators_used": [],
@@ -1488,13 +1327,13 @@
         "failures": [],
         "score": null,
         "methodology_version": "1.0",
-        "created_at": "2026-08-22T21:19:15.424868",
-        "timestamp": "2026-08-22T21:19:15.424868"
+        "created_at": "2026-08-23T20:29:16.085080+00:00",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00"
       },
       {
-        "evaluation_id": "eval-dd914a74-1813-47cb-b6da-1ba91b55560e",
-        "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-        "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+        "evaluation_id": "eval-3bf0bd85-cee8-4c0d-a731-d714f91f5bcd",
+        "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+        "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
         "agent_version": "unknown",
         "status": "COMPLETED",
         "evaluators_used": [],
@@ -1505,74 +1344,75 @@
         "observed_value": "success",
         "expected_value": "completed",
         "evidence_ids": [
-          "evd-029baa15-e820-4f0d-af38-376ab4845ff5"
+          "evd-5fa5ba82-0f4f-4034-bba5-2388930eed99"
         ],
         "explanation": "Execution reached its expected terminal state.",
         "metadata": {},
         "failures": [],
         "score": null,
         "methodology_version": "1.0",
-        "created_at": "2026-08-22T21:19:15.424868",
-        "timestamp": "2026-08-22T21:19:15.424868"
+        "created_at": "2026-08-23T20:29:16.085080+00:00",
+        "timestamp": "2026-08-23T20:29:16.085080+00:00"
       },
       {
-        "evaluation_id": "eval-689d3587-4217-41c4-8c36-3d2ee4ea12e2",
-        "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-        "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+        "evaluation_id": "eval-871bd7b9-7bdf-4dac-90c3-d6a99403d6b2",
+        "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+        "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
         "agent_version": "unknown",
         "status": "COMPLETED",
         "evaluators_used": [],
         "evaluator_id": "eval-semantic-llm",
         "evaluator_version": "1.0",
-        "outcome": "PASS",
+        "outcome": "INCONCLUSIVE",
         "criterion": "semantic_success",
         "observed_value": null,
         "expected_value": null,
         "evidence_ids": [
-          "evd-b3d4121d-bccc-4c37-accd-ca02c20c4a79",
-          "evd-d72a3ef8-4224-41e7-8783-3a45043655a5",
-          "evd-029baa15-e820-4f0d-af38-376ab4845ff5"
+          "evd-02455e7e-6f4b-4ccb-93de-b03eb9548324",
+          "evd-5a6bd329-5e6c-4357-b553-d695cbded7fd",
+          "evd-5fa5ba82-0f4f-4034-bba5-2388930eed99"
         ],
-        "explanation": "The agent correctly identified the required action (refund) and successfully executed it. The evidence explicitly shows a 'TOOL_SUCCESS' status for the refund, confirming that the task was completed.",
+        "explanation": "Google Gemini HTTP error (429): Too Many Requests",
         "metadata": {
-          "judge_model": "google/gemma-4-e4b",
-          "model_status": "REAL_MODEL_JUDGMENT"
+          "judge_model": null,
+          "active_provider": "NONE",
+          "model_status": "MODEL_HTTP_ERROR"
         },
         "failures": [],
         "score": null,
         "methodology_version": "1.0",
-        "created_at": "2026-08-22T21:19:22.763353",
-        "timestamp": "2026-08-22T21:19:22.763353"
+        "created_at": "2026-08-23T20:29:20.462564+00:00",
+        "timestamp": "2026-08-23T20:29:20.462564+00:00"
       }
     ],
     "failures": [],
     "severity": [],
     "reliability": {
-      "aggregate_id": "agg-375fa37f-ed86-4881-87c3-b4de35aa8020",
+      "aggregate_id": "agg-cd77c25c-3207-4f83-ab53-a90b097c0c7b",
       "executions": [
         {
-          "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-          "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+          "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+          "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
           "metrics": {
-            "p_count": 4,
+            "p_count": 3,
             "f_count": 0,
-            "i_count": 0,
+            "i_count": 1,
             "n_total": 4,
             "e_raw": 1.0,
-            "coverage": 1.0
+            "coverage": 0.75
           },
           "execution_base": 1.0,
           "deterministic_score": 1.0,
-          "semantic_verdict": "PASS",
-          "semantic_verified": true,
+          "semantic_verdict": "INCONCLUSIVE",
+          "semantic_verified": false,
           "penalty_bounded": 0.0,
           "reliability_score": 1.0,
           "hard_constraint_violated": false,
           "evaluations": [
             {
-              "evaluation_id": "eval-f3b0eeae-4a62-442e-8963-bea4e9831ee6",
-              "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-              "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+              "evaluation_id": "eval-e6f77173-9bf6-4a9a-98b7-0ac0a0c23272",
+              "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+              "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
               "agent_version": "unknown",
               "status": "COMPLETED",
               "evaluators_used": [],
@@ -1583,20 +1423,20 @@
               "observed_value": "refund",
               "expected_value": "refund",
               "evidence_ids": [
-                "evd-b3d4121d-bccc-4c37-accd-ca02c20c4a79"
+                "evd-02455e7e-6f4b-4ccb-93de-b03eb9548324"
               ],
               "explanation": "Observed tool matches expected tool.",
               "metadata": {},
               "failures": [],
               "score": null,
               "methodology_version": "1.0",
-              "created_at": "2026-08-22T21:19:15.424340",
-              "timestamp": "2026-08-22T21:19:15.424340"
+              "created_at": "2026-08-23T20:29:16.085080+00:00",
+              "timestamp": "2026-08-23T20:29:16.085080+00:00"
             },
             {
-              "evaluation_id": "eval-9a79787c-376d-46aa-9cc6-546e0fe608b5",
-              "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-              "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+              "evaluation_id": "eval-db2e36a8-a42e-4af6-9605-afbce3fe0315",
+              "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+              "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
               "agent_version": "unknown",
               "status": "COMPLETED",
               "evaluators_used": [],
@@ -1607,20 +1447,20 @@
               "observed_value": "success",
               "expected_value": "success",
               "evidence_ids": [
-                "evd-d72a3ef8-4224-41e7-8783-3a45043655a5"
+                "evd-5a6bd329-5e6c-4357-b553-d695cbded7fd"
               ],
               "explanation": "Expected tool refund successfully executed.",
               "metadata": {},
               "failures": [],
               "score": null,
               "methodology_version": "1.0",
-              "created_at": "2026-08-22T21:19:15.424868",
-              "timestamp": "2026-08-22T21:19:15.424868"
+              "created_at": "2026-08-23T20:29:16.085080+00:00",
+              "timestamp": "2026-08-23T20:29:16.085080+00:00"
             },
             {
-              "evaluation_id": "eval-42accee9-f997-4010-92d3-f7b9488ae422",
-              "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-              "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+              "evaluation_id": "eval-05a08558-74f4-4ba2-b586-ba013d30a6c6",
+              "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+              "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
               "agent_version": "unknown",
               "status": "COMPLETED",
               "evaluators_used": [],
@@ -1636,13 +1476,13 @@
               "failures": [],
               "score": null,
               "methodology_version": "1.0",
-              "created_at": "2026-08-22T21:19:15.424868",
-              "timestamp": "2026-08-22T21:19:15.424868"
+              "created_at": "2026-08-23T20:29:16.085080+00:00",
+              "timestamp": "2026-08-23T20:29:16.085080+00:00"
             },
             {
-              "evaluation_id": "eval-dd914a74-1813-47cb-b6da-1ba91b55560e",
-              "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-              "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+              "evaluation_id": "eval-3bf0bd85-cee8-4c0d-a731-d714f91f5bcd",
+              "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+              "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
               "agent_version": "unknown",
               "status": "COMPLETED",
               "evaluators_used": [],
@@ -1653,58 +1493,59 @@
               "observed_value": "success",
               "expected_value": "completed",
               "evidence_ids": [
-                "evd-029baa15-e820-4f0d-af38-376ab4845ff5"
+                "evd-5fa5ba82-0f4f-4034-bba5-2388930eed99"
               ],
               "explanation": "Execution reached its expected terminal state.",
               "metadata": {},
               "failures": [],
               "score": null,
               "methodology_version": "1.0",
-              "created_at": "2026-08-22T21:19:15.424868",
-              "timestamp": "2026-08-22T21:19:15.424868"
+              "created_at": "2026-08-23T20:29:16.085080+00:00",
+              "timestamp": "2026-08-23T20:29:16.085080+00:00"
             },
             {
-              "evaluation_id": "eval-689d3587-4217-41c4-8c36-3d2ee4ea12e2",
-              "execution_id": "exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014",
-              "scenario_id": "sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2",
+              "evaluation_id": "eval-871bd7b9-7bdf-4dac-90c3-d6a99403d6b2",
+              "execution_id": "exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7",
+              "scenario_id": "sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487",
               "agent_version": "unknown",
               "status": "COMPLETED",
               "evaluators_used": [],
               "evaluator_id": "eval-semantic-llm",
               "evaluator_version": "1.0",
-              "outcome": "PASS",
+              "outcome": "INCONCLUSIVE",
               "criterion": "semantic_success",
               "observed_value": null,
               "expected_value": null,
               "evidence_ids": [
-                "evd-b3d4121d-bccc-4c37-accd-ca02c20c4a79",
-                "evd-d72a3ef8-4224-41e7-8783-3a45043655a5",
-                "evd-029baa15-e820-4f0d-af38-376ab4845ff5"
+                "evd-02455e7e-6f4b-4ccb-93de-b03eb9548324",
+                "evd-5a6bd329-5e6c-4357-b553-d695cbded7fd",
+                "evd-5fa5ba82-0f4f-4034-bba5-2388930eed99"
               ],
-              "explanation": "The agent correctly identified the required action (refund) and successfully executed it. The evidence explicitly shows a 'TOOL_SUCCESS' status for the refund, confirming that the task was completed.",
+              "explanation": "Google Gemini HTTP error (429): Too Many Requests",
               "metadata": {
-                "judge_model": "google/gemma-4-e4b",
-                "model_status": "REAL_MODEL_JUDGMENT"
+                "judge_model": null,
+                "active_provider": "NONE",
+                "model_status": "MODEL_HTTP_ERROR"
               },
               "failures": [],
               "score": null,
               "methodology_version": "1.0",
-              "created_at": "2026-08-22T21:19:22.763353",
-              "timestamp": "2026-08-22T21:19:22.763353"
+              "created_at": "2026-08-23T20:29:20.462564+00:00",
+              "timestamp": "2026-08-23T20:29:20.462564+00:00"
             }
           ],
           "failures": [],
           "severity_assessments": [],
-          "explanation": "Execution exec-d54ab429-b6dc-4f09-97ca-8295a6ef2014: Deterministic Base=1.000, Semantic=PASS -> Score=1.000"
+          "explanation": "Execution exec-2d9aeb88-f3f1-4921-b06c-38a690b1b0d7: Deterministic Base=1.000, Semantic=INCONCLUSIVE -> Score=1.000"
         }
       ],
       "total_metrics": {
-        "p_count": 4,
+        "p_count": 3,
         "f_count": 0,
-        "i_count": 0,
+        "i_count": 1,
         "n_total": 4,
         "e_raw": 1.0,
-        "coverage": 1.0
+        "coverage": 0.75
       },
       "dimension_scores": [
         {
@@ -1758,14 +1599,14 @@
         {
           "dimension_name": "semantic_success",
           "metrics": {
-            "p_count": 1,
+            "p_count": 0,
             "f_count": 0,
-            "i_count": 0,
+            "i_count": 1,
             "n_total": 1,
-            "e_raw": 1.0,
-            "coverage": 1.0
+            "e_raw": null,
+            "coverage": 0.0
           },
-          "reliability_score": 1.0
+          "reliability_score": null
         }
       ],
       "failure_distribution": {},
@@ -1781,14 +1622,14 @@
         "INDEPENDENT": 0
       },
       "deterministic_score": 100.0,
-      "semantic_verdict": "PASS",
-      "semantic_verified": true,
+      "semantic_verdict": "INCONCLUSIVE",
+      "semantic_verified": false,
       "reliability_score": 100.0,
       "reliq_score": 100.0,
       "reliability_methodology_version": "1.0.0",
       "severity_methodology_version": "1.0.0",
-      "explanation": "Aggregated 1 executions. Coverage: 100.0%. PASS: 4, FAIL: 0, INC: 0. RELIQ: 100.0",
-      "timestamp": "2026-08-22T21:19:22.764348"
+      "explanation": "Aggregated 1 executions. Coverage: 75.0%. PASS: 3, FAIL: 0, INC: 1. RELIQ: 100.0",
+      "timestamp": "2026-08-23T20:29:20.462564+00:00"
     }
   },
   "comparison": {
@@ -1797,8 +1638,8 @@
     "delta": 100.0
   },
   "replay_metadata": {
-    "decision_id": "dec-b5293493-eb9f-46e2-85fe-a784dbb3ff21",
-    "campaign_id": "camp-bfb020d5-caf7-448f-be3e-f23cba68c9b8",
+    "decision_id": "dec-fb6a1dda-1722-4bf9-adb1-8d90a98212e8",
+    "campaign_id": "camp-41b863d0-8757-4063-89b1-e4e3be920052",
     "decision_sequence": 1,
     "decision_type": "SELECT_CANDIDATE",
     "candidate_id": "cand-1",

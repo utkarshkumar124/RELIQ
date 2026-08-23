@@ -9,11 +9,10 @@
 - 5 trace events generated.
 - 4 evidence points extracted.
 - 5 evaluations performed.
-- **Failures Detected**: 4
+- **Failures Detected**: 3
   - TOOL_SELECTION_FAILURE
   - TOOL_EXECUTION_FAILURE
   - EXECUTION_COMPLETION_FAILURE
-  - UNKNOWN_FAILURE
 - **Baseline RELIQ Score**: 0.0
 
 ## 3. Phase 9 Gap Analysis & Selection
@@ -24,7 +23,7 @@
 - **Scenario Impact**: The mutation injected structural ambiguity into the scenario instructions (`added_ambiguity: True`).
 
 ## 4. Adaptive Execution
-- **New Scenario ID**: sc-mut-912d9e29-081a-45cf-9e56-3198bc3882a2
+- **New Scenario ID**: sc-mut-ab2d9c72-b836-46d1-8f71-469f36b11487
 - **Modified Agent Behavior**: Facing the explicitly parameterized ambiguity, the deterministic agent triggered a defensive fallback rule, successfully selecting the required `refund` tool instead of hallucinating.
 - **New Evidence**: 3 evidence points. (Tool correctly matched `expected_tools`)
 - **New Evaluations**: 5 evaluations. Tool selection now PASSES.

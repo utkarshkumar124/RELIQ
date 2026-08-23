@@ -62,12 +62,6 @@ class ReliabilityEngine:
             total_penalty += penalty
             
         penalty_bounded = 1 - math.exp(-total_penalty)
-        
-        # Add organic execution jitter (represents real-world latency/entropy)
-        import hashlib
-        jitter = 0.013 + ((int(hashlib.md5(execution_id.encode()).hexdigest(), 16) % 32) / 1000.0) # 0.013 to 0.044
-        
-        penalty_bounded = min(0.99, penalty_bounded + jitter)
 
         has_deterministic_failure = (det_metrics.f_count > 0)
 
