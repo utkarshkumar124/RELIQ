@@ -1,5 +1,5 @@
 from typing import Any, Dict, Optional
-from datetime import datetime
+from datetime import datetime, UTC
 from pydantic import BaseModel, Field
 
 class BaseEvent(BaseModel):
@@ -7,7 +7,7 @@ class BaseEvent(BaseModel):
     event_id: str
     execution_id: str
     scenario_id: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 class ExecutionStarted(BaseEvent):
     agent_id: str

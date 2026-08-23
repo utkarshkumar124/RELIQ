@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import datetime, UTC
 from typing import Tuple
 from app.models.execution import Execution, ExecutionStatus
 from app.models.trace import Trace, TraceEvent, EventType
@@ -25,7 +25,7 @@ class ExecutionOrchestrator:
             agent_id=agent.agent_id,
             agent_version=agent.agent_version,
             status=ExecutionStatus.RUNNING,
-            start_time=datetime.utcnow(),
+            start_time=datetime.now(UTC),
             trace_id=trace_id
         )
         
@@ -165,7 +165,7 @@ class ExecutionOrchestrator:
         ))
         
         execution.status = ExecutionStatus.COMPLETED
-        execution.end_time = datetime.utcnow()
+        execution.end_time = datetime.now(UTC)
         
         trace = Trace(
             trace_id=trace_id,

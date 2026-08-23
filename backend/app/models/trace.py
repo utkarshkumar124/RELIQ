@@ -1,6 +1,6 @@
 from enum import Enum
 from typing import List, Dict, Any, Optional
-from datetime import datetime
+from datetime import datetime, UTC
 from pydantic import BaseModel, Field
 
 class EventType(str, Enum):
@@ -15,7 +15,7 @@ class EventType(str, Enum):
 class TraceEvent(BaseModel):
     """A single captured event during an execution."""
     event_id: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
     event_type: EventType
     tool_name: Optional[str] = None
     arguments: Optional[Dict[str, Any]] = None

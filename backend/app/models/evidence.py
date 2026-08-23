@@ -1,6 +1,6 @@
 from enum import Enum
 from typing import Optional, Dict, Any, List
-from datetime import datetime
+from datetime import datetime, UTC
 from pydantic import BaseModel, Field
 
 class EvidenceType(str, Enum):
@@ -38,6 +38,6 @@ class Evidence(BaseModel):
     observed_value: Optional[Any] = None
     expected_value: Optional[Any] = None
     metadata: Dict[str, Any] = Field(default_factory=dict)
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
     details: Dict[str, Any] = Field(default_factory=dict)
     trace_event_id: Optional[str] = None

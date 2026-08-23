@@ -1,7 +1,7 @@
 # RELIQ Severity & Risk Methodology
 
 ## Status
-Phase 7 methodology specification.
+Phase 8 methodology specification (Scoring Formula Integrated).
 
 ## 1. Purpose
 The Failure Engine answers: **What went wrong?**
@@ -214,13 +214,9 @@ Confidence = HIGH
 - explainability
 
 ### Do NOT implement
-- final reliability score
-- reliability aggregation
-- reliability penalties
 - historical trend aggregation
 - p50/p95/p99 reliability metrics
 - adaptive testing
-- LLM judging
 - external APIs
 
 ## 16. Scenario Acceptance Criteria
@@ -265,16 +261,23 @@ Phase 7 is complete only when:
 13. SC-002 demonstrates causal handling.
 14. SC-003 produces no severity.
 15. Phases 1–6 remain compatible.
-16. No final reliability score is produced.
 
-## Phase 8 Boundary
+## Phase 8: Reliability Aggregation (Current Scoring Formula)
 
-```text
-Failure
-  ↓
-Severity Assessment
-  ↓
-Risk Vector
-  ↓
-PHASE 8: Reliability Aggregation
-```
+The final reliability score integrates deterministic success, severity penalties, and semantic model judgement:
+
+1. **Deterministic Base (Pass-Rate)**:
+   Calculated as `p / (p + f)` using deterministic evaluators (e.g., Execution Completion, Policy Compliance).
+
+2. **Bounded Severity Penalty**:
+   Instead of a simple weighted risk-vector sum, severity penalties are scaled exponentially to prevent penalty explosion:
+   `penalty_bounded = 1 - exp(-total_penalty)`
+   *(where `total_penalty` is the sum of coefficients based on severity levels, confidence, and causal relationships).*
+
+3. **Semantic Verdict**:
+   If the semantic LLM judge returns a `FAIL`, a flat percentage deduction (e.g., `SEMANTIC_FAIL_DEDUCTION` = 25%) is applied.
+
+**Final Scoring Formula**:
+`Score = (deterministic_base * (1 - penalty_bounded)) * (1 - semantic_deduction) * 100`
+
+*(Note: If any hard deterministic constraint fails, or if `f_count > 0` for core deterministic criteria, the final execution score is aggressively floored to `0.0`)*.

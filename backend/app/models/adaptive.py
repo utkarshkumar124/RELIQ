@@ -1,6 +1,6 @@
 from enum import Enum
 from typing import List, Optional, Dict, Any
-from datetime import datetime
+from datetime import datetime, UTC
 from pydantic import BaseModel, Field
 
 class EvaluationGap(BaseModel):
@@ -12,7 +12,7 @@ class EvaluationGap(BaseModel):
     priority: float
     supporting_evidence_ids: List[str] = Field(default_factory=list)
     methodology_version: str = "1.0.0"
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 class ScenarioMutation(BaseModel):
     mutation_id: str
@@ -72,7 +72,7 @@ class CampaignDecision(BaseModel):
     budget_state: Dict[str, float] = Field(default_factory=dict)
     previous_reliability_reference: Optional[str] = None
     explanation: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 class RegressionScenario(BaseModel):
     regression_id: str

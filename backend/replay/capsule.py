@@ -1,5 +1,5 @@
 import json
-from datetime import datetime
+from datetime import datetime, UTC
 from typing import Dict, Any, List
 from app.models.trace import Trace
 from app.models.evaluation import Evaluation
@@ -17,7 +17,7 @@ class CapsuleGenerator:
         """
         capsule_data = {
             "metadata": {
-                "generated_at": datetime.utcnow().isoformat(),
+                "generated_at": datetime.now(UTC).isoformat(),
                 "trace_id": trace.trace_id,
                 "execution_id": trace.execution_id,
                 "scenario_id": trace.scenario_id,

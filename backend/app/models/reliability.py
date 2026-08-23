@@ -1,6 +1,6 @@
 from enum import Enum
 from typing import List, Optional, Dict, Any, Union
-from datetime import datetime
+from datetime import datetime, UTC
 from pydantic import BaseModel, Field
 
 from app.models.evaluation import Evaluation
@@ -62,4 +62,4 @@ class AggregateReliability(BaseModel):
     severity_methodology_version: str
     
     explanation: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))

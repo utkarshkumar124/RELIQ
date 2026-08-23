@@ -1,6 +1,6 @@
 from enum import Enum
 from typing import List, Optional
-from datetime import datetime
+from datetime import datetime, UTC
 from pydantic import BaseModel, Field
 from app.models.severity import Confidence
 
@@ -19,7 +19,7 @@ class SemanticJudgment(BaseModel):
     rubric_id: str
     judge_model: str
     judge_version: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 class JudgeAgreement(BaseModel):
     agreement_id: str

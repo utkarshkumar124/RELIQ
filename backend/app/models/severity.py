@@ -1,6 +1,6 @@
 from enum import Enum
 from typing import List, Optional, Dict, Any
-from datetime import datetime
+from datetime import datetime, UTC
 from pydantic import BaseModel, Field
 
 class SeverityLevel(str, Enum):
@@ -48,4 +48,4 @@ class SeverityAssessment(BaseModel):
     
     methodology_version: str = "1.0.0"
     explanation: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))

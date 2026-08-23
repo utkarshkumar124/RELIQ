@@ -1,6 +1,6 @@
 from enum import Enum
 from typing import List, Optional, Dict, Any
-from datetime import datetime
+from datetime import datetime, UTC
 from pydantic import BaseModel, Field
 
 from app.models.failure import Failure
@@ -55,5 +55,5 @@ class Evaluation(BaseModel):
     score: Optional[ReliabilityScore] = None
     
     methodology_version: str = "1.0"
-    created_at: datetime = Field(default_factory=datetime.utcnow)
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))

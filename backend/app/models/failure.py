@@ -1,6 +1,6 @@
 from enum import Enum
 from typing import List, Optional, Dict, Any
-from datetime import datetime
+from datetime import datetime, UTC
 from pydantic import BaseModel, Field
 
 from app.models.evidence import Evidence
@@ -47,12 +47,12 @@ class Failure(BaseModel):
     evidence: List[Evidence] = Field(default_factory=list)
     reproducibility_status: str = "UNKNOWN"
     
-    first_detected: datetime = Field(default_factory=datetime.utcnow)
+    first_detected: datetime = Field(default_factory=lambda: datetime.now(UTC))
     status: FailureStatus = FailureStatus.OPEN
     
     description: str = ""
     evidence_ids: List[str] = Field(default_factory=list)
     evaluation_ids: List[str] = Field(default_factory=list)
     metadata: Dict[str, Any] = Field(default_factory=dict)
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
     primary_cause: Optional[str] = None

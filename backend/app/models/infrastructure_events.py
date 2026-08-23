@@ -1,6 +1,6 @@
 from enum import Enum
 from typing import Dict, Any
-from datetime import datetime
+from datetime import datetime, UTC
 from pydantic import BaseModel, Field
 
 class InfrastructureEventType(str, Enum):
@@ -14,4 +14,4 @@ class EvaluationInfrastructureEvent(BaseModel):
     execution_id: str
     event_type: InfrastructureEventType
     metadata: Dict[str, Any] = Field(default_factory=dict)
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
